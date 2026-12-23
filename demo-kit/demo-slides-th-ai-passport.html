@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Live Demo Slides: ใช้งาน TH-AI Passport (AiPASS) กับงานจริง 3 รูปแบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --up-purple-dark: #2E1065;
+    --up-purple: #4C1D95;
+    --up-purple-mid: #6D28D9;
+    --up-purple-soft: #EDE9FE;
+    --up-gold: #F59E0B;
+    --up-gold-light: #FEF3C7;
+    --up-gold-text: #92400E;
+    --bg: #0F0720;
+    --surface: #FAF8FF;
+    --card: #FFFFFF;
+    --text: #1E1B4B;
+    --muted: #4B5563;
+    --border: #DDD6FE;
+    --green-bg: #ECFDF5;
+    --green-bd: #10B981;
+    --green-tx: #065F46;
+    --red-bg: #FEF2F2;
+    --red-bd: #EF4444;
+    --red-tx: #991B1B;
+    --font-head: 'Prompt', 'Segoe UI', Tahoma, sans-serif;
+    --font-body: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow: hidden;
+  }
+
+  /* Stage */
+  .stage {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 18px 66px 18px;
+  }
+  .deck-frame {
+    width: 1280px; height: 720px;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+    background: var(--surface);
+    transform-origin: center center;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    background: linear-gradient(180deg, #FAF8FF 0%, #F5F3FF 100%);
+  }
+  .slide.active { display: flex; }
+
+  /* Slide Header */
+  .s-head {
+    background: linear-gradient(90deg, #2E1065 0%, #4C1D95 70%, #6D28D9 100%);
+    color: #FFFFFF;
+    padding: 18px 40px;
+    border-bottom: 5px solid var(--up-gold);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .s-head-left { display: flex; align-items: center; gap: 14px; }
+  .demo-badge {
+    background: var(--up-gold);
+    color: #2E1065;
+    font-family: var(--font-head);
+    font-weight: 800; font-size: 14px;
+    padding: 5px 14px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .s-head h2 {
+    font-family: var(--font-head);
+    font-size: 25px; font-weight: 700;
+    color: #FFFFFF;
+  }
+  .s-head-right {
+    font-family: var(--font-head);
+    font-size: 14px; color: #FDE68A;
+    background: rgba(255,255,255,0.12);
+    padding: 6px 14px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Slide Body */
+  .s-body {
+    flex: 1;
+    padding: 24px 40px 18px 40px;
+    display: flex; flex-direction: column; gap: 16px;
+    overflow: hidden;
+  }
+
+  /* Slide Footer */
+  .s-foot {
+    height: 36px;
+    background: #EDE9FE;
+    border-top: 1.5px solid #DDD6FE;
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: #4C1D95;
+    flex-shrink: 0;
+  }
+
+  /* Cover Slide */
+  .cover-slide {
+    background: linear-gradient(135deg, #1E0A45 0%, #3B1278 55%, #5B21B6 100%) !important;
+    color: #FFFFFF;
+    padding: 46px 56px 36px 56px;
+    justify-content: space-between;
+  }
+  .cover-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(253,224,71,0.5);
+    color: #FEF3C7;
+    font-family: var(--font-head); font-size: 15px; font-weight: 600;
+    padding: 7px 18px; border-radius: 999px;
+  }
+  .cover-title {
+    font-family: var(--font-head);
+    font-size: 46px; font-weight: 800; line-height: 1.18;
+    margin-top: 18px;
+  }
+  .cover-title span { color: #FCD34D; }
+  .cover-sub {
+    font-family: var(--font-head);
+    font-size: 21px; color: #EDE9FE; margin-top: 10px; font-weight: 500;
+  }
+  .cover-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    margin-top: 24px;
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.10);
+    border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 16px;
+    padding: 18px 20px;
+    backdrop-filter: blur(4px);
+  }
+  .cover-card .num {
+    display: inline-block;
+    background: #F59E0B; color: #2E1065;
+    font-family: var(--font-head); font-weight: 800; font-size: 13px;
+    padding: 3px 12px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .cover-card h3 {
+    font-family: var(--font-head); font-size: 20px; font-weight: 700; color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+  .cover-card p { font-size: 15px; color: #E9D5FF; line-height: 1.4; }
+
+  .cover-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 18px; margin-top: 16px;
+    font-size: 16px; color: #EDE9FE;
+  }
+  .cover-meta strong { color: #FDE68A; }
+  .pdpa-safe-badge {
+    background: rgba(16,185,129,0.2);
+    border: 1.5px solid #34D399;
+    color: #A7F3D0;
+    font-family: var(--font-head); font-weight: 600; font-size: 14px;
+    padding: 6px 14px; border-radius: 999px;
+  }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1.12fr; gap: 22px; flex: 1; min-height: 0; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 18px rgba(46,16,101,0.05);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card.gold {
+    background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+    border-color: #F59E0B;
+  }
+  .card.green {
+    background: var(--green-bg);
+    border-color: var(--green-bd);
+  }
+  .card.red {
+    background: var(--red-bg);
+    border-color: var(--red-bd);
+  }
+  .card h3 {
+    font-family: var(--font-head);
+    font-size: 18px; font-weight: 700; color: var(--up-purple-dark);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p, .card li { font-size: 15.5px; line-height: 1.45; color: #374151; }
+  .card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+  /* Prompt Box with Copy Button */
+  .prompt-card {
+    background: #1E1B4B;
+    color: #F5F3FF;
+    border: 2px solid #7C3AED;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 10px 24px rgba(30,27,75,0.22);
+    min-height: 0;
+  }
+  .prompt-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+    padding-bottom: 10px;
+  }
+  .prompt-title {
+    font-family: var(--font-head);
+    font-size: 16px; font-weight: 700; color: #FCD34D;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .copy-btn {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: #1E1B4B;
+    border: none; border-radius: 10px;
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    padding: 7px 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.12s ease, filter 0.15s ease;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .copy-btn.copied { background: #10B981; color: #FFFFFF; }
+  .prompt-text {
+    font-family: 'Sarabun', monospace;
+    font-size: 14.5px; line-height: 1.46;
+    color: #EDE9FE;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 4px;
+  }
+  .prompt-text::-webkit-scrollbar { width: 6px; }
+  .prompt-text::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 4px; }
+
+  /* Mini Table */
+  table.mini-tbl {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+  }
+  table.mini-tbl th {
+    background: #4C1D95; color: #FFFFFF;
+    font-family: var(--font-head); font-weight: 600;
+    padding: 7px 8px; text-align: left;
+  }
+  table.mini-tbl td {
+    border-bottom: 1px solid #E5E7EB;
+    padding: 6px 8px; color: #1F2937; vertical-align: top;
+  }
+  table.mini-tbl tr.warn td { background: #FEF3C7; font-weight: 700; color: #92400E; }
+  table.mini-tbl tr.err td { background: #FEE2E2; font-weight: 700; color: #991B1B; }
+
+  /* Callout Strip */
+  .callout {
+    background: #EDE9FE;
+    border-left: 5px solid #6D28D9;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 15px; color: #2E1065;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .callout.amber {
+    background: #FEF3C7;
+    border-left-color: #D97706;
+    color: #78350F;
+  }
+
+  /* Step Box */
+  .step-box {
+    background: #FFFFFF;
+    border: 2px solid #DDD6FE;
+    border-radius: 16px;
+    padding: 18px 16px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .step-circle {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%);
+    color: #FFFFFF; font-family: var(--font-head); font-weight: 800; font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-box h4 { font-family: var(--font-head); font-size: 17px; color: #2E1065; }
+  .step-box p { font-size: 14.5px; color: #4B5563; line-height: 1.4; }
+
+  /* Diff highlight */
+  .diff-old { background: #FEE2E2; color: #991B1B; text-decoration: line-through; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+  .diff-new { background: #D1FAE5; color: #065F46; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+
+  /* Bottom Control Bar */
+  .controls {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(30, 10, 69, 0.92);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 6px 14px;
+    display: flex; align-items: center; gap: 10px;
+    color: #FFFFFF; font-family: var(--font-head); font-size: 13px;
+    z-index: 100; backdrop-filter: blur(8px);
+  }
+  .controls button {
+    background: rgba(255,255,255,0.12); color: #FFFFFF;
+    border: none; border-radius: 999px;
+    padding: 6px 12px; cursor: pointer;
+    font-family: var(--font-head); font-size: 13px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .controls button:hover { background: rgba(245,158,11,0.85); color: #1E1B4B; }
+  .controls .counter { min-width: 56px; text-align: center; color: #FCD34D; font-weight: 700; white-space: nowrap; }
+  .controls a.aipass-link {
+    background: #F59E0B; color: #1E1B4B;
+    text-decoration: none; border-radius: 999px;
+    padding: 6px 13px; font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+    width: min(920px, 92vw);
+    background: rgba(17, 7, 41, 0.96);
+    border: 2px solid #F59E0B;
+    border-radius: 14px;
+    padding: 14px 20px;
+    color: #FEF3C7; font-size: 15px; line-height: 1.5;
+    display: none; z-index: 99;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer strong { color: #FCD34D; font-family: var(--font-head); }
+
+  /* Overview Grid */
+  .overview-modal {
+    position: fixed; inset: 0;
+    background: rgba(15, 7, 32, 0.94);
+    z-index: 200; display: none;
+    padding: 36px; overflow-y: auto;
+  }
+  .overview-modal.open { display: block; }
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    max-width: 1200px; margin: 20px auto 0 auto;
+  }
+  .ov-item {
+    background: #2E1065; border: 2px solid #6D28D9; border-radius: 14px;
+    padding: 16px; color: #FFFFFF; cursor: pointer;
+  }
+  .ov-item:hover, .ov-item.current { border-color: #F59E0B; background: #4C1D95; }
+  .ov-item .ov-num { font-family: var(--font-head); color: #FCD34D; font-weight: 800; font-size: 13px; }
+  .ov-item .ov-title { font-family: var(--font-head); font-size: 16px; font-weight: 600; margin-top: 6px; }
+
+  @media print {
+    body { background: #FFFFFF; overflow: visible; }
+    .controls, .notes-drawer, .overview-modal { display: none !important; }
+    .stage { display: block; padding: 0; width: auto; height: auto; }
+    .deck-frame { width: 1280px; height: auto; box-shadow: none; transform: none !important; border-radius: 0; }
+    .slide { position: relative; display: flex !important; width: 1280px; height: 720px; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="deck-frame" id="deckFrame">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide cover-slide active" data-title="หน้าปก Live Demo 3 ชุดผ่าน TH-AI Passport"
+      data-notes="เปิดช่วงสาธิตสด (Live Demo): แนะนำผู้เข้าอบรมว่าเรากำลังจะลองใช้งาน TH-AI Passport (de.aipass.net) จริงบนหน้าจอ กับงานประจำที่บุคลากรสายสนับสนุนทำอยู่ทุกวัน 3 เรื่อง ได้แก่ (1) เขียนข้อเสนอ R2R (2) ตรวจเอกสารจัดซื้อ/ใบเสนอราคา และ (3) ร่างและปรับปรุงบันทึกข้อความ โดยย้ำว่าข้อมูลทุกชุดเป็นข้อมูลสมมติ 100% ปลอดภัยตามหลัก PDPA">
+      <div>
+        <div class="cover-pill">🚀 ช่วงสาธิตสด (Live Demo) · คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</div>
+        <h1 class="cover-title">ทดลองใช้งานจริงบน <span>TH-AI Passport</span><br/>กับ 3 งานประจำสายสนับสนุน</h1>
+        <div class="cover-sub">จากโจทย์ดิบหน้างาน → สู่โครงร่างพร้อมใช้งานบนแพลตฟอร์ม AiPASS (de.aipass.net)</div>
+
+        <div class="cover-cards">
+          <div class="cover-card">
+            <span class="num">DEMO 1 · งานวิจัย R2R</span>
+            <h3>เขียนข้อเสนอโครงการ R2R</h3>
+            <p>แปลงโน้ตปัญหาหน้างานให้เป็นโครงร่าง R2R ตามแบบฟอร์ม ม.พะเยา รุ่นที่ 14 ครบทุกหัวข้อ</p>
+          </div>
+          <div class="cover-card">
+            <span class="num">DEMO 2 · งานพัสดุ/จัดซื้อ</span>
+            <h3>ทำสเปกกลาง &amp; ตรวจใบเสนอราคา</h3>
+            <p>จับคู่รหัส AS เขียนสเปกไม่ล็อกยี่ห้อ และให้ AI ช่วยจับผิดใบเสนอราคา 2 ร้านทันที</p>
+          </div>
+          <div class="cover-card">
+            <span class="num">DEMO 3 · งานสารบรรณ</span>
+            <h3>ร่างและอัปเดตบันทึกข้อความ</h3>
+            <p>อัปเดตบันทึกข้อความ EIT (2564 → 2570) แก้คำผิด เกลาภาษาราชการพร้อมลงแบบฟอร์มจริง</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-meta">
+        <div>
+          <strong>วิทยากร:</strong> นายวิทยา สุนสะดี นักวิชาการคอมพิวเตอร์ชำนาญการ &nbsp;|&nbsp;
+          <strong>วันที่:</strong> วันพฤหัสบดีที่ 24 ธันวาคม 2569
+        </div>
+        <div class="pdpa-safe-badge">🛡️ ข้อมูลสมมติ 100% · ปลอดภัย PDPA</div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: WORKFLOW ==================== -->
+    <section class="slide" data-title="สูตร 4 ขั้นตอน Live Demo บน TH-AI Passport"
+      data-notes="อธิบายขั้นตอน 4 สเต็ปที่เราจะทำซ้ำเหมือนกันทั้ง 3 เดโม เพื่อให้ผู้เข้าอบรมจำไปใช้ได้ทันทีในชีวิตจริง: 1) ปกปิดข้อมูลจริง (PDPA) 2) วาง Prompt สูตร R-C-T-C-O บน de.aipass.net 3) สลับโมเดลเทียบคำตอบ (เช่น Pathumma LLM ภาษาไทย กับโมเดลสากล) 4) คนตรวจความถูกต้องก่อนลงแบบฟอร์มจริง">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">ภาพรวม</span>
+          <h2>4 ขั้นตอนใช้งาน TH-AI Passport (AiPASS) ให้ได้งานเร็วและปลอดภัย</h2>
+        </div>
+        <div class="s-head-right">🌐 de.aipass.net · เวลาเดโม ~20 นาที</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-4" style="margin-top:6px;">
+          <div class="step-box">
+            <div class="step-circle">1</div>
+            <h4>กรองข้อมูล PDPA</h4>
+            <p>ลบชื่อ-สกุลจริง เบอร์โทร เลขผู้เสียภาษี หรือข้อมูลลับ เปลี่ยนเป็นรหัสสมมติ เช่น <strong>P-OFF-01</strong>, <strong>Vendor-A</strong></p>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">2</div>
+            <h4>วาง Prompt R-C-T-C-O</h4>
+            <p>ระบุ <strong>Role · Context · Task · Constraints · Output</strong> ให้ชัดในช่องแชตบน <strong>de.aipass.net</strong></p>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">3</div>
+            <h4>สลับโมเดลเทียบคำตอบ</h4>
+            <p>จุดเด่นของ AiPASS: ลองรัน Prompt เดิมเทียบระหว่าง <strong>Pathumma LLM</strong> (เด่นภาษาไทย) กับ <strong>โมเดลสากล</strong></p>
+          </div>
+          <div class="step-box" style="border-color:#F59E0B; background:#FFFBEB;">
+            <div class="step-circle" style="background:linear-gradient(135deg,#D97706,#F59E0B);">4</div>
+            <h4>คนตรวจ → ลงฟอร์มจริง</h4>
+            <p>ตรวจตัวเลข ระเบียบ อ้างอิงจริง (ThaiJO/TCI) แล้วค่อยโอนลงไฟล์ <strong>.docx / .xlsx</strong> ทางการ</p>
+          </div>
+        </div>
+
+        <div class="grid-2-eq" style="margin-top:4px;">
+          <div class="card">
+            <h3>🎯 ทำไมต้องลองเดโมทั้ง 3 รูปแบบนี้?</h3>
+            <ul>
+              <li><strong>Demo 1 (R2R):</strong> แสดงพลังการคิดโครงสร้างวิจัย ตัวชี้วัด และระเบียบวิธีจากโน้ตสั้น ๆ</li>
+              <li><strong>Demo 2 (จัดซื้อ):</strong> แสดงพลังการ <strong>"ตรวจจับผิด"</strong> เช็กสเปก ประกัน และคำนวณงบประมาณ</li>
+              <li><strong>Demo 3 (บันทึกข้อความ):</strong> แสดงพลังการ <strong>"เกลาภาษาราชการ"</strong> และตรวจคำสะกดผิด</li>
+            </ul>
+          </div>
+          <div class="card gold">
+            <h3>💡 เคล็ดลับสำหรับผู้เข้าอบรมขณะดูเดโม</h3>
+            <ul>
+              <li>สังเกตส่วน <strong>Constraints (ข้อจำกัด)</strong> ในทุก Prompt — นี่คือตัวป้องกัน AI มั่วข้อมูล!</li>
+              <li>บนสไลด์เดโมทุกหน้ามีปุ่ม <strong>"📋 คัดลอก Prompt"</strong> สามารถนำไปลองรันตามในเครื่องตัวเองได้เลย</li>
+              <li><strong>AI ไม่ได้แทนคน:</strong> AI ช่วยร่างได้ 70–80% อีก 20–30% ที่สำคัญที่สุดคือการตรวจและตัดสินใจโดยเรา</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</strong> · Live Demo Kit (TH-AI Passport)</span>
+        <span>สไลด์ 2 / 8 · กด N ดูแนวทางพูด · กด G ดูภาพรวม</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: DEMO 1 R2R (INPUT & PROMPT) ==================== -->
+    <section class="slide" data-title="Demo 1: เขียนข้อเสนอโครงการ R2R (Prompt พร้อมใช้)"
+      data-notes="เริ่มเดโมที่ 1 (R2R): เล่าโจทย์หน้างานสมมติ P-OFF-01 เรื่องการตรวจเอกสารจัดซื้อที่ต้องส่งคืนแก้ 2.5 รอบ ใช้เวลา 12 วัน จากนั้นกดปุ่ม 'คัดลอก Prompt' ด้านขวา สลับหน้าจอไปที่ https://de.aipass.net วางและกดส่งให้ผู้เข้าอบรมดูผลลัพธ์สด! ชี้ให้ดูคำสั่ง Constraints ที่สั่งห้ามแต่งแหล่งอ้างอิงปลอม">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 1 · R2R</span>
+          <h2>การเขียนข้อเสนอโครงการ R2R ตามแบบฟอร์ม ม.พะเยา รุ่นที่ 14</h2>
+        </div>
+        <div class="s-head-right">📁 01-ข้อเสนอ-R2R/ · โจทย์สมมติ P-OFF-01</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>📝 ข้อมูลดิบจากปัญหาหน้างาน (สายสำนักงาน)</h3>
+            <ul>
+              <li><strong>ผู้วิจัยสมมติ:</strong> รหัส <code>P-OFF-01</code> (เจ้าหน้าที่งานพัสดุและเอกสาร)</li>
+              <li><strong>Pain Point:</strong> เอกสารขอซื้อจากภาควิชา/ห้องแล็บมักแนบไม่ครบ (ขาดสเปกกลาง รหัส AS หรือเงื่อนไขประกัน) → ถูกส่งคืนแก้ไขเฉลี่ย <strong>2.5 รอบ/เรื่อง</strong></li>
+              <li><strong>ผลกระทบ:</strong> ระยะเวลาดำเนินการเฉลี่ย <strong>12 วันทำการ</strong> (เป้าหมายคณะไม่เกิน <strong>5 วันทำการ</strong>)</li>
+              <li><strong>แนวคิด R2R:</strong> พัฒนา <em>"ชุดเช็กลิสต์ดิจิทัลและคู่มือตรวจเอกสารก่อนส่ง"</em> ทดลองใช้ 3 เดือน เทียบก่อน-หลัง</li>
+              <li><strong>กรอบเวลา/งบ:</strong> 6 เดือน (ม.ค.–มิ.ย. 2570) · งบไม่เกิน 10,000 บาท</li>
+            </ul>
+            <div class="callout amber" style="margin-top:auto;">
+              <span>🎯 <strong>เป้าหมายเดโม:</strong> เปลี่ยนโน้ต 5 บรรทัด → เป็นร่างข้อเสนอ R2R ครบหัวข้อแบบฟอร์มรุ่นที่ 14 ภายใน 30 วินาที!</span>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-top">
+              <div class="prompt-title">⚡ Prompt สำหรับวางบน TH-AI Passport (de.aipass.net)</div>
+              <button class="copy-btn" onclick="copyPrompt('prompt-demo1', this)">📋 คัดลอก Prompt</button>
+            </div>
+            <div class="prompt-text" id="prompt-demo1">Role: คุณคือที่ปรึกษาวิจัย R2R มหาวิทยาลัยพะเยา
+
+Context: ด้านล่างคือโน้ตปัญหาหน้างานของบุคลากรสายสนับสนุน (รหัสผู้วิจัยสมมติ P-OFF-01):
+- งานประจำ: งานพัสดุและตรวจเอกสารขอจัดซื้อ คณะวิทยาศาสตร์การแพทย์
+- ปัญหา: เอกสารขอซื้อแนบไม่ครบ (ขาดสเปกกลาง รหัส AS เงื่อนไขยืนราคา/ประกัน) ต้องส่งคืนแก้ไขเฉลี่ย 2.5 รอบ/เรื่อง ทำให้ใช้เวลาเฉลี่ย 12 วันทำการ (เป้าหมาย ≤ 5 วันทำการ)
+- แนวคิด: พัฒนาชุดเช็กลิสต์ดิจิทัลและคู่มือตรวจเอกสารก่อนส่ง ทดลอง 3 เดือน เปรียบเทียบก่อน-หลัง (ระยะเวลา อัตราตีกลับ ความพึงพอใจ)
+- ระยะเวลา 6 เดือน งบประมาณไม่เกิน 10,000 บาท
+
+Task: ช่วยร่างข้อเสนอโครงการ R2R ตามโครงสร้างแบบฟอร์ม ม.พะเยา รุ่นที่ 14 ได้แก่:
+1. ชื่อโครงการภาษาไทยและภาษาอังกฤษ (2 ตัวเลือก)
+2. กรอบการสนับสนุน และยุทธศาสตร์ ม.พะเยา (2569-2573) ที่สอดคล้อง
+3. หลักการและเหตุผล (กระชับ เชิงวิชาการ)
+4. วัตถุประสงค์ 2-3 ข้อ และตัวชี้วัดก่อน-หลัง
+5. ระเบียบวิธีวิจัยเบื้องต้น (รวมการตรวจคุณภาพเครื่องมือ IOC)
+
+Constraints:
+- ห้ามแต่งชื่อเอกสารอ้างอิงหรือตัวเลขสถิติปลอม ให้ระบุเป็น "[ผู้วิจัยต้องสืบค้นจาก ThaiJO/TCI เพิ่มเติม]"
+- ระบุข้อควรระวังด้านจริยธรรมการวิจัย (HREC-UP) และ PDPA ให้ชัดเจน</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 1: R2R</strong> · ใช้คู่กับ <code>01-ข้อเสนอ-R2R/แบบฟอร์ม-ข้อเสนอ-R2R-ม.พะเยา-รุ่น14-ว่าง.docx</code></span>
+        <span>สไลด์ 3 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: DEMO 1 R2R (VERIFY & CHECKLIST) ==================== -->
+    <section class="slide" data-title="Demo 1: จุดตรวจสำคัญหลัง AI ร่างข้อเสนอ R2R"
+      data-notes="หลังรันเดโม 1 บน AiPASS เสร็จ กลับมาที่สไลด์นี้เพื่อสรุปให้ผู้เข้าอบรมเห็นว่า AI ช่วยลดเวลาได้มหาศาล แต่มี 3 จุดสำคัญที่นักวิจัยต้องตรวจเอง 100% ห้ามเชื่อ AI ทั้งหมด: 1) แหล่งอ้างอิงต้องค้นจริง 2) จริยธรรม HREC-UP ต้องขอก่อนเก็บแบบสอบถาม 3) โอนลงแบบฟอร์มทางการรุ่นที่ 14">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 1 · ตรวจผล</span>
+          <h2>หลัง AiPASS ร่างข้อเสนอ R2R เสร็จ — คนต้องตรวจอะไรต่อ?</h2>
+        </div>
+        <div class="s-head-right">✅ Human-in-the-Loop · จริยธรรมวิจัย</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2-eq">
+          <div class="card green">
+            <h3>✨ สิ่งที่ TH-AI Passport ช่วยเราได้ทันที</h3>
+            <ul>
+              <li><strong>ตั้งชื่อเรื่องได้คมชัด:</strong> เสนอทั้งภาษาไทย-อังกฤษ ให้เราเลือกและปรับคำให้เข้ากับบริบทคณะฯ</li>
+              <li><strong>จัดหมวดยุทธศาสตร์ตรงกรอบ:</strong> เชื่อมโยงเข้ายุทธศาสตร์ ม.พะเยา ข้อ <strong>(5.5) ระบบบริหารจัดการที่ทันสมัย โปร่งใส</strong> ได้อัตโนมัติ</li>
+              <li><strong>แตกตัวชี้วัดก่อน-หลังเป็นรูปธรรม:</strong> 12 วัน → ≤ 5 วัน, ตีกลับ 2.5 รอบ → ≤ 0.5 รอบ, ความพึงพอใจ ≥ 80%</li>
+              <li><strong>วางโครงระเบียบวิธีวิจัย:</strong> เตือนเรื่องการตรวจ IOC โดยผู้ทรงคุณวุฒิ ≥ 3 ท่าน และตารางแผนงาน 6 เดือน</li>
+            </ul>
+          </div>
+
+          <div class="card red">
+            <h3>🚨 3 จุดต้องห้าม &amp; ต้องตรวจเอง 100% ก่อนยื่นทุน</h3>
+            <ul>
+              <li><strong>ห้ามใช้รายการอ้างอิงที่ AI สร้างขึ้นเอง:</strong> ต้องสืบค้นบทความจริงจาก <strong>ThaiJO / TCI / PubMed</strong> และเปิดอ่านต้นฉบับจริงทุกฉบับ</li>
+              <li><strong>เช็กจริยธรรมการวิจัย (HREC-UP):</strong> หากมีการเก็บแบบสอบถามความพึงพอใจจากบุคลากร ต้องยื่นขอรับรองจริยธรรม <em>ก่อนเก็บข้อมูลจริงเสมอ</em></li>
+              <li><strong>ตรวจเงื่อนไขงบประมาณและประกาศทุนล่าสุด:</strong> ยืนยันอัตราค่าตอบแทนผู้ทรงคุณวุฒิและเกณฑ์เบิกจ่ายกับฝ่ายวิจัย ม.พะเยา ก่อนโอนลงแบบฟอร์มจริง</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span>💡 <strong>ทิปเดโมสายนักวิทยาศาสตร์:</strong> ในโฟลเดอร์ <code>01-ข้อเสนอ-R2R/</code> มีกรณีศึกษา B (<code>P-LAB-01</code> ระบบ FEFO แจ้งเตือนวันหมดอายุสารเคมี) ให้ลองปรับใช้ช่วง Workshop บ่ายด้วยครับ</span>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 1: R2R</strong> · เปิดเผยการใช้ AI อย่างโปร่งใสตามกรอบจริยธรรม วช. และไม่ใส่ชื่อ AI เป็นผู้แต่งร่วม</span>
+        <span>สไลด์ 4 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: DEMO 2 PROCUREMENT (INPUT & PROMPT) ==================== -->
+    <section class="slide" data-title="Demo 2: เอกสารจัดซื้อและตรวจใบเสนอราคา (Prompt พร้อมใช้)"
+      data-notes="เริ่มเดโมที่ 2 (จัดซื้อ): โจทย์นี้โดนใจสายสำนักงานมาก! เรามีงบ 10,000 บาท ซื้อวัสดุคอมฯ 3 รายการ และมีใบเสนอราคาจากผู้ขายสมมติ 2 ร้าน เราแอบซ่อนจุดหลอกไว้ร้านละ 1 จุด กดปุ่ม 'คัดลอก Prompt' แล้วไปวางใน de.aipass.net ดูว่า AI จะจับผิดเจอครบทั้ง 2 ร้านไหม!">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 2 · จัดซื้อ</span>
+          <h2>จัดทำสเปกกลาง &amp; ตรวจจับผิดใบเสนอราคา 2 ร้าน (งบ 10,000 บาท)</h2>
+        </div>
+        <div class="s-head-right">📁 02-เอกสารจัดซื้อ/ · งบไม่เกิน 10,000 บ.</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>🛒 โจทย์และใบเสนอราคาสมมติ 2 ร้าน (มีจุดซ่อน!)</h3>
+            <p style="font-size:14.5px;"><strong>งบสูงสุด 10,000 บาท (รวม VAT 7%)</strong> · 3 รายการ: สาย HDMI 5m (12 เส้น), USB Hub 4-port 3.0 (10 อัน), Docking 2-Bay <strong>ประกัน ≥ 2 ปี</strong> (1 อัน)</p>
+            <table class="mini-tbl">
+              <thead>
+                <tr>
+                  <th>รายการ</th>
+                  <th>Vendor-A</th>
+                  <th>Vendor-B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. HDMI 2.0 5m ×12</td>
+                  <td>410 × 12 = 4,920</td>
+                  <td>430 × 12 = 5,160</td>
+                </tr>
+                <tr>
+                  <td>2. USB Hub 3.0 ×10</td>
+                  <td>310 × 10 = 3,100</td>
+                  <td>330 × 10 = 3,300</td>
+                </tr>
+                <tr class="warn">
+                  <td>3. Docking 2-Bay ×1</td>
+                  <td>1,650 (ประกัน 1 ปี!)</td>
+                  <td>1,790 (ประกัน 2 ปี)</td>
+                </tr>
+                <tr class="err">
+                  <td><strong>รวมทั้งสิ้น (VAT 7%)</strong></td>
+                  <td><strong>9,670 บ.</strong> (อยู่ในงบ)</td>
+                  <td><strong>10,250 บ.</strong> (เกินงบ!)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="callout amber" style="margin-top:auto; font-size:14px;">
+              <span>🕵️‍♂️ ลองให้ <strong>TH-AI Passport</strong> ช่วยตรวจสเปก + คิดเลข + ทำตารางเปรียบเทียบดูครับ!</span>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-top">
+              <div class="prompt-title">⚡ Prompt สำหรับวางบน TH-AI Passport (de.aipass.net)</div>
+              <button class="copy-btn" onclick="copyPrompt('prompt-demo2', this)">📋 คัดลอก Prompt</button>
+            </div>
+            <div class="prompt-text" id="prompt-demo2">Role: คุณคือเจ้าหน้าที่พัสดุและนักวิชาการคอมพิวเตอร์ในมหาวิทยาลัยของรัฐ
+
+Context: คณะวิทยาศาสตร์การแพทย์มีวงเงินจัดซื้อวัสดุคอมพิวเตอร์ไม่เกิน 10,000 บาท (รวม VAT 7%) ต้องการ 3 รายการ:
+1. สาย HDMI 2.0 ยาว 5 เมตร รองรับ 4K จำนวน 12 เส้น (รหัส AS120902)
+2. USB Hub 4 พอร์ต USB 3.0 (≥5 Gbps) จำนวน 10 อัน (รหัส AS120603)
+3. Docking HDD/SSD 2-Bay SATA 2.5"/3.5" USB 3.0 มีอะแดปเตอร์ "รับประกันไม่น้อยกว่า 2 ปี" จำนวน 1 อัน (รหัส AS121162)
+
+ได้รับใบเสนอราคาสมมติ 2 ร้าน (รวม VAT 7% แล้ว):
+- Vendor-A: (1) 410×12=4,920 (2) 310×10=3,100 (3) 1,650 รับประกัน 1 ปี → รวม 9,670 บาท (ส่งของ 15 วัน)
+- Vendor-B: (1) 430×12=5,160 (2) 330×10=3,300 (3) 1,790 รับประกัน 2 ปี → รวม 10,250 บาท (ส่งของ 10 วัน)
+
+Task:
+1. เขียนรายละเอียดคุณลักษณะเฉพาะ (สเปกกลางไม่ล็อกยี่ห้อ) พร้อมรหัส AS ทั้ง 3 รายการ
+2. ตรวจสอบสเปก การรับประกัน การคูณเลข และวงเงิน 10,000 บาท ของทั้ง 2 ร้าน
+3. สร้างตารางเปรียบเทียบและเสนอแนะทางเลือกให้เจ้าหน้าที่พัสดุ (เช่น ต่อรองราคา / ขอแก้เงื่อนไข)
+
+Constraints: ห้ามตัดสินใจสั่งซื้อแทนมนุษย์ ให้ระบุจุดที่ต้องตรวจสอบเพิ่มเติมตามระเบียบพัสดุ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 2: จัดซื้อ</strong> · ใช้คู่กับ <code>02-เอกสารจัดซื้อ/ตารางสเปกวัสดุคอมพิวเตอร์-ตัวอย่าง.xlsx</code></span>
+        <span>สไลด์ 5 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: DEMO 2 PROCUREMENT (RESULT & RULES) ==================== -->
+    <section class="slide" data-title="Demo 2: ผลตรวจใบเสนอราคา & กฎเหล็กงานพัสดุ"
+      data-notes="สรุปผลหลังรันเดโม 2: ชี้ให้ดูว่า AI ช่วยจับจุดพลาดเล็ก ๆ ที่คนตาลายอาจมองข้ามได้ในพริบตา (เช่น ประกัน 1 ปี vs 2 ปี หรือเกินงบ 250 บาท) แต่ย้ำกฎเหล็กงานพัสดุว่า ห้ามใส่เลขผู้เสียภาษี/ข้อมูลร้านจริงที่อ่อนไหว และต้องตรวจตัวเลขใน Excel + ระเบียบจัดซื้อจัดจ้างเองเสมอ">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 2 · ตรวจผล</span>
+          <h2>AI ช่วยจับผิดอะไรได้บ้าง? &amp; กฎเหล็กงานพัสดุ</h2>
+        </div>
+        <div class="s-head-right">⚖️ AI ช่วยตรวจเทียบ · มนุษย์ตัดสินใจ</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2-eq">
+          <div class="card" style="border-color:#F59E0B;">
+            <h3>⚠️ ผลตรวจ Vendor-A (9,670 บาท)</h3>
+            <ul>
+              <li><strong>วงเงิน:</strong> ✅ ผ่าน (อยู่ในงบ 10,000 บ. ประหยัด 330 บ.)</li>
+              <li><strong>สเปก &amp; ประกัน:</strong> ❌ <strong style="color:#B91C1C;">ไม่ผ่านเกณฑ์!</strong> รายการที่ 3 Docking เสนอรับประกันเพียง <strong>1 ปี</strong> (ต่ำกว่าสเปก 2 ปี)</li>
+              <li><strong>แนวทางที่ AI แนะนำ:</strong> แจ้งผู้ขายยืนยัน/เสนอสินค้ารุ่นที่รับประกัน ≥ 2 ปี หรือพิจารณาเทียบรายอื่น</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-color:#EF4444;">
+            <h3>❌ ผลตรวจ Vendor-B (10,250 บาท)</h3>
+            <ul>
+              <li><strong>สเปก &amp; ประกัน:</strong> ✅ ผ่านครบทุกรายการ (ประกัน 2 ปี, ส่งไว 10 วัน)</li>
+              <li><strong>วงเงิน:</strong> ❌ <strong style="color:#B91C1C;">เกินงบประมาณ 250 บาท</strong> (10,250 vs 10,000 บ.)</li>
+              <li><strong>แนวทางที่ AI แนะนำ:</strong> ต่อรองราคาลงให้อยู่ในวงเงิน ≤ 10,000 บาท ตามระเบียบพัสดุ หรือปรับลดจำนวน</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card green">
+          <h3>🛡️ กฎเหล็ก 3 ข้อ เมื่อใช้ AI ช่วยงานจัดซื้อจัดจ้าง</h3>
+          <div class="grid-3" style="margin-top:4px;">
+            <div><strong>1. ปกปิดข้อมูลผู้ขายก่อนป้อน:</strong> ใช้ <code>Vendor-A / Vendor-B</code> แทนชื่อร้านจริง เลขผู้เสียภาษี และเบอร์ส่วนตัว</div>
+            <div><strong>2. ตรวจเลขคณิตใน Excel เสมอ:</strong> LLM อาจบวกเลข/VAT คลาดเคลื่อนได้ ต้องใช้สูตร <code>=SUM()</code> ใน Excel ยืนยันทุกครั้ง</div>
+            <div><strong>3. ยึดระเบียบพัสดุ พ.ศ. 2560:</strong> AI แค่ช่วยร่างสเปกกลางและตารางเทียบ กรรมการและผู้มีอำนาจเป็นผู้ตรวจและอนุมัติ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 2: จัดซื้อ</strong> · ตัวอย่างจริงจากงานพัสดุคณะฯ (ปรับเป็นข้อมูลสมมติ 100%)</span>
+        <span>สไลด์ 6 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: DEMO 3 MEMO (INPUT & PROMPT) ==================== -->
+    <section class="slide" data-title="Demo 3: บันทึกข้อความทั่วไป EIT 2564 → 2570"
+      data-notes="เริ่มเดโมที่ 3 (บันทึกข้อความ): ยกตัวอย่างหนังสือจริงที่ทุกคนต้องทำประจำ คือบันทึกข้อความ 'ขอความอนุเคราะห์ตอบแบบประเมิน EIT' จากไฟล์เก่าปี 2564 ที่มีคำสะกดผิดคำว่า 'สักกัด' ชวนผู้เข้าอบรมดูวิธีใช้ AiPASS อัปเดตเป็นปี 2570 และลองสลับเทียบโมเดล Pathumma LLM กับโมเดลสากลดูสำนวนภาษาราชการ!">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 3 · สารบรรณ</span>
+          <h2>ปรับปรุงและร่างบันทึกข้อความ ม.พะเยา (อัปเดต EIT 2564 → 2570)</h2>
+        </div>
+        <div class="s-head-right">📁 03-บันทึกข้อความทั่วไป/ · เทียบ Pathumma LLM</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>📄 จุดที่ต้องการให้ AI ช่วยปรับแก้จากไฟล์เดิม</h3>
+            <ul>
+              <li><strong>อัปเดตปีงบประมาณ:</strong> <span class="diff-old">พ.ศ. 2564</span> → <span class="diff-new">พ.ศ. 2570</span></li>
+              <li><strong>ตรวจจับและแก้คำสะกดผิด:</strong> <span class="diff-old">หน่วยงานภายนอกสักกัด</span> → <span class="diff-new">หน่วยงานภายนอกสังกัด</span></li>
+              <li><strong>ปรับลิงก์ให้ปลอดภัย:</strong> <span class="diff-old">http://ita.up.ac.th</span> → <span class="diff-new">https://ita.up.ac.th</span></li>
+              <li><strong>เกลาภาษาราชการ:</strong> แยกย่อหน้า "เรื่องเดิม / ข้อเท็จจริง / ข้อเสนอ" ให้กระชับ สุภาพ อ่านง่ายขึ้น</li>
+              <li><strong>คงความปลอดภัย:</strong> เว้นช่อง <code>[ระบุเลขที่]</code>, <code>[ระบุวันที่]</code>, <code>[ระบุชื่อผู้ลงนาม]</code> ไม่ใส่ชื่อบุคคลจริงลง AI</li>
+            </ul>
+            <div class="callout" style="margin-top:auto; font-size:14.5px;">
+              <span>🇹🇭 <strong>ไฮไลต์เดโมนี้:</strong> กดสลับโมเดลบน AiPASS เทียบ <strong>Pathumma LLM</strong> กับ <strong>Gemini / Claude</strong> ดูว่าตัวไหนใช้สำนวนราชการไทยสวยกว่า!</span>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-top">
+              <div class="prompt-title">⚡ Prompt สำหรับวางบน TH-AI Passport (de.aipass.net)</div>
+              <button class="copy-btn" onclick="copyPrompt('prompt-demo3', this)">📋 คัดลอก Prompt</button>
+            </div>
+            <div class="prompt-text" id="prompt-demo3">Role: คุณคือเจ้าหน้าที่บริหารงานทั่วไปผู้เชี่ยวชาญด้านงานสารบรรณของมหาวิทยาลัยของรัฐ
+
+Context: ต้องการอัปเดตและเกลาภาษาบันทึกข้อความเดิมจากปี 2564 เป็นปีงบประมาณ พ.ศ. 2570 ข้อความเดิมมีดังนี้:
+"เรื่อง ขอความอนุเคราะห์ตอบแบบสอบถามวัดการรับรู้ผู้มีส่วนได้ส่วนเสียภายนอก (EIT)
+เรียน คณบดี/ผู้อำนวยการสำนัก/กอง/ศูนย์/วิทยาลัย/โรงเรียน/วิทยาเขต/หัวหน้าหน่วยงาน
+ตามที่ มหาวิทยาลัยพะเยา ได้กำหนดให้มีการประเมินด้านคุณธรรมความโปร่งใส ในการดำเนินงานของหน่วยงานภาครัฐ ประจำปีงบประมาณ พ.ศ.2564 ... และกำหนดให้หน่วยงานภายนอกสักกัดตอบแบบสอบถามวัดการรับรู้ผู้มีส่วนได้ส่วนเสียภายนอก (EIT) บัดนี้คณะวิทยาศาสตร์การแพทย์ ได้ดำเนินการบันทึกข้อมูลหลักฐานลงในระบบ เป็นที่เรียบร้อยแล้ว จึงขอความอนุเคราะห์ตอบแบบสอบถามผ่าน http://ita.up.ac.th ตั้งแต่บัดนี้จนถึงวันที่ 19 มีนาคม 2564"
+
+Task:
+1. ตรวจแก้คำสะกดผิดทั้งหมด และระบุรายการคำผิดที่พบให้ดูด้วย
+2. ปรับเป็นปีงบประมาณ พ.ศ. 2570 และเปลี่ยนลิงก์เป็น https://ita.up.ac.th
+3. ร่างบันทึกข้อความฉบับใหม่ด้วยภาษาราชการไทยที่สุภาพ กระชับ ชัดเจน พร้อมนำไปวางในแม่แบบบันทึกข้อความของคณะฯ
+
+Constraints: ห้ามแต่งเลขที่หนังสือหรือชื่อผู้ลงนาม ให้เว้นเป็นช่อง [ระบุ...] ทั้งหมด</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 3: บันทึกข้อความ</strong> · โอนข้อความลง <code>03-บันทึกข้อความทั่วไป/แม่แบบ-บันทึกข้อความ-คณะวิทย์แพทย์.docx</code> (คงตรา ม.พะเยา ของแท้)</span>
+        <span>สไลด์ 7 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SUMMARY ==================== -->
+    <section class="slide" data-title="สรุป 3 บทเรียนจาก Live Demo & เตรียมพร้อม Workshop"
+      data-notes="ปิดช่วง Live Demo ทั้ง 3 เรื่อง: สรุปภาพรวมให้ผู้เข้าอบรมเห็นว่า TH-AI Passport ใช้งานได้จริงตั้งแต่เขียนข้อเสนอ R2R ตรวจเอกสารจัดซื้อ ไปจนถึงร่างบันทึกข้อความ จากนั้นส่งต่อเข้าสู่ช่วงถาม-ตอบสั้น ๆ หรือช่วงปฏิบัติการ Workshop ภาคบ่ายให้ทุกคนลงมือทำจริงด้วยโจทย์ของตัวเอง">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">สรุปเดโม</span>
+          <h2>สรุป 3 บทเรียนจาก Live Demo บน TH-AI Passport (AiPASS)</h2>
+        </div>
+        <div class="s-head-right">🚀 พร้อมลงมือปฏิบัติจริง!</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>🔬 1. งานวิจัย R2R</h3>
+            <p>AI ช่วยแปลงไอเดียหน้างานเป็นโครงร่างตามแบบฟอร์ม ม.พะเยา รุ่นที่ 14 ได้ไวขึ้นหลายเท่า</p>
+            <p style="color:#6D28D9; font-weight:700; margin-top:auto;">👉 คนต้องตรวจ: อ้างอิงจริง (ThaiJO/TCI) + จริยธรรม HREC-UP</p>
+          </div>
+          <div class="card">
+            <h3>🛒 2. งานจัดซื้อ/พัสดุ</h3>
+            <p>AI ช่วยร่างสเปกกลางไม่ล็อกยี่ห้อ และช่วยตรวจจับผิดใบเสนอราคา (ประกัน/วงเงิน) ได้แม่นยำ</p>
+            <p style="color:#6D28D9; font-weight:700; margin-top:auto;">👉 คนต้องตรวจ: สูตรคำนวณ Excel + ระเบียบพัสดุ</p>
+          </div>
+          <div class="card">
+            <h3>📄 3. บันทึกข้อความ</h3>
+            <p>AI ช่วยอัปเดตเอกสารเก่า จับคำสะกดผิด และเกลาภาษาราชการไทยให้สละสลวยได้ในไม่กี่วินาที</p>
+            <p style="color:#6D28D9; font-weight:700; margin-top:auto;">👉 คนต้องตรวจ: โอนลงแม่แบบตรา ม.พะเยา + ตรวจก่อนลงนาม</p>
+          </div>
+        </div>
+
+        <div class="card gold" style="padding:18px 24px;">
+          <h3 style="color:#92400E;">🏆 กฎทอง 3 ข้อที่ต้องพกติดตัวทุกครั้งที่เปิด TH-AI Passport</h3>
+          <div class="grid-3" style="margin-top:6px;">
+            <div style="font-size:16px;"><strong>1. ลบข้อมูลจริงก่อนป้อน (PDPA):</strong><br/>ไม่ใส่ชื่อ-สกุลจริง เลขบัตร เงินเดือน ผลประเมิน หรือข้อมูลผู้ป่วย</div>
+            <div style="font-size:16px;"><strong>2. ใส่ Constraints เสมอ:</strong><br/>สั่งห้ามแต่งตัวเลข ห้ามแต่งอ้างอิง และให้เว้นช่อง <code>[ระบุ...]</code></div>
+            <div style="font-size:16px;"><strong>3. AI ร่าง · คนตรวจ · คนรับผิดชอบ:</strong><br/>ลองสลับเทียบ 2 โมเดลบน AiPASS แล้วปรับแก้ด้วยตนเองทุกครั้ง</div>
+          </div>
+        </div>
+
+        <div class="callout" style="background:linear-gradient(90deg,#2E1065,#5B21B6); color:#FFFFFF; border-left:6px solid #F59E0B;">
+          <div>
+            <div style="font-family:var(--font-head); font-size:19px; font-weight:700; color:#FCD34D;">พร้อมทดลองทำด้วยตัวเองแล้วหรือยังครับ?</div>
+            <div style="font-size:14.5px; color:#EDE9FE;">เปิด <strong>https://de.aipass.net</strong> แล้วลองคัดลอก Prompt จากชุดเดโมไปรันกับโจทย์งานจริงของท่านได้เลย!</div>
+          </div>
+          <a href="https://de.aipass.net" target="_blank" style="background:#F59E0B; color:#1E1B4B; text-decoration:none; font-family:var(--font-head); font-weight:700; padding:10px 18px; border-radius:999px; white-space:nowrap;">เปิด de.aipass.net ↗</a>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</strong> · วิทยากร: นายวิทยา สุนสะดี นักวิชาการคอมพิวเตอร์ชำนาญการ</span>
+        <span>จบชุดสไลด์ Live Demo (8 / 8)</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Speaker Notes Drawer -->
+<div class="notes-drawer" id="notesDrawer">
+  <strong>🎤 แนวทางพูดวิทยากร:</strong> <span id="notesText"></span>
+</div>
+
+<!-- Overview Modal -->
+<div class="overview-modal" id="overviewModal" onclick="toggleOverview(false)">
+  <div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFFFFF; font-family:var(--font-head);">
+    <h2>ภาพรวมสไลด์ Live Demo (คลิกเพื่อข้ามไปหน้าเป้าหมาย)</h2>
+    <button onclick="toggleOverview(false)" style="background:#F59E0B; color:#1E1B4B; border:none; padding:8px 16px; border-radius:999px; font-weight:700; cursor:pointer;">ปิด (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <button onclick="prevSlide()">← ก่อนหน้า</button>
+  <span class="counter" id="slideCounter">1 / 8</span>
+  <button onclick="nextSlide()">ถัดไป →</button>
+  <button onclick="toggleNotes()">🎤 Notes (N)</button>
+  <button onclick="toggleOverview()">⊞ ภาพรวม (G)</button>
+  <button onclick="toggleFullscreen()">⛶ เต็มจอ (F)</button>
+  <a class="aipass-link" href="https://de.aipass.net" target="_blank">เปิด AiPASS ↗</a>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function scaleDeck() {
+    const frame = document.getElementById('deckFrame');
+    const vw = window.innerWidth - 36;
+    const vh = window.innerHeight - 84;
+    const scale = Math.min(vw / 1280, vh / 720, 1.35);
+    frame.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', scaleDeck);
+  scaleDeck();
+
+  function showSlide(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('notesText').textContent = slides[current].dataset.notes || '';
+  }
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+
+  function toggleNotes() {
+    document.getElementById('notesDrawer').classList.toggle('open');
+  }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+  function toggleOverview(force) {
+    const modal = document.getElementById('overviewModal');
+    const open = force !== undefined ? force : !modal.classList.contains('open');
+    modal.classList.toggle('open', open);
+    if (open) {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = slides.map((s, i) => `
+        <div class="ov-item ${i === current ? 'current' : ''}" onclick="event.stopPropagation(); showSlide(${i}); toggleOverview(false);">
+          <div class="ov-num">SLIDE ${i + 1}</div>
+          <div class="ov-title">${s.dataset.title}</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function copyPrompt(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.innerHTML;
+      btn.innerHTML = '✅ คัดลอกแล้ว!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = old; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleOverview();
+    else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    else if (e.key === 'Escape') toggleOverview(false);
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>

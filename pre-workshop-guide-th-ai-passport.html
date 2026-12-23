@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>คู่มือเตรียมตัวล่วงหน้า: สมัคร TH-AI Passport (AiPASS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #FAF8FF;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .poster {
+      transform: scale(0.735);
+      transform-origin: top left;
+    }
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+    background: #F5F3FF;
+    color: #1E1B4B;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+  .poster {
+    width: 1080px;
+    height: 1528px;
+    background: linear-gradient(180deg, #FAF8FF 0%, #F5F3FF 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Decorative blobs */
+  .blob-1 {
+    position: absolute;
+    top: -120px;
+    right: -100px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.22) 0%, rgba(245,158,11,0) 70%);
+    pointer-events: none;
+  }
+  .blob-2 {
+    position: absolute;
+    bottom: 120px;
+    left: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, rgba(124,58,237,0) 70%);
+    pointer-events: none;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #2E1065 0%, #4C1D95 55%, #6D28D9 100%);
+    color: #FFFFFF;
+    padding: 34px 54px 30px 54px;
+    position: relative;
+    border-bottom: 7px solid #F59E0B;
+  }
+  .faculty-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    color: #FEF3C7;
+    font-family: 'Prompt', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 7px 18px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+  }
+  .header-text h1 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.3px;
+    color: #FFFFFF;
+  }
+  .header-text h1 span {
+    color: #FCD34D;
+  }
+  .header-text .subtitle {
+    font-family: 'Prompt', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: #EDE9FE;
+    margin-top: 8px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(17, 7, 41, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .meta-chip strong {
+    color: #FDE68A;
+  }
+
+  /* Main content */
+  .content {
+    padding: 22px 50px 18px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Top quick info strip */
+  .prep-strip {
+    display: grid;
+    grid-template-columns: 1fr 2.15fr;
+    gap: 16px;
+  }
+  .prep-box {
+    background: #FFFFFF;
+    border: 2px solid #E9D5FF;
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 0 6px 18px rgba(76, 29, 149, 0.06);
+  }
+  .prep-box.gold {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border-color: #F59E0B;
+  }
+  .prep-label {
+    font-family: 'Prompt', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #5B21B6;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .prep-box.gold .prep-label {
+    color: #92400E;
+  }
+  .prep-val {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1E1B4B;
+    line-height: 1.4;
+  }
+  .bring-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .bring-pill {
+    background: #FFFFFF;
+    border: 1.5px solid #F59E0B;
+    color: #78350F;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+
+  /* Steps Section */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-head h2 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #2E1065;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-head .tag {
+    font-family: 'Prompt', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6D28D9;
+    background: #EDE9FE;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+
+  .steps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 2px solid #E9D5FF;
+    padding: 15px 24px;
+    display: grid;
+    grid-template-columns: 78px 74px 1fr;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 8px 20px rgba(46, 16, 101, 0.06);
+    position: relative;
+  }
+  .step-card.highlight {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 65%, #FEF9C3 100%);
+    border-color: #C084FC;
+  }
+  .step-num {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Prompt', sans-serif;
+    box-shadow: 0 6px 14px rgba(109, 40, 217, 0.25);
+  }
+  .step-num.gold {
+    background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+    box-shadow: 0 6px 14px rgba(217, 119, 6, 0.28);
+  }
+  .step-num small {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+    line-height: 1;
+  }
+  .step-num span {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .step-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: #F3E8FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-card.highlight .step-icon {
+    background: #FEF3C7;
+  }
+  .step-body h3 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #2E1065;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge-opt {
+    font-size: 14px;
+    font-weight: 700;
+    background: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #F59E0B;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .step-body p {
+    font-size: 19px;
+    line-height: 1.42;
+    color: #374151;
+  }
+  .step-body strong {
+    color: #1E1B4B;
+  }
+  .url-badge {
+    display: inline-block;
+    font-family: 'Prompt', monospace;
+    font-weight: 700;
+    font-size: 19px;
+    color: #4C1D95;
+    background: #EDE9FE;
+    padding: 1px 10px;
+    border-radius: 8px;
+    border: 1px solid #C4B5FD;
+  }
+
+  /* Bottom QR + Checklist Card */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 18px;
+    margin-top: 2px;
+  }
+  .qr-card {
+    background: #FFFFFF;
+    border: 2.5px solid #4C1D95;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(46, 16, 101, 0.08);
+  }
+  .qr-frame {
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: 12px;
+    border: 2px dashed #C4B5FD;
+    margin-bottom: 10px;
+  }
+  .qr-svg {
+    width: 168px;
+    height: 168px;
+    display: block;
+  }
+  .qr-title {
+    font-family: 'Prompt', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2E1065;
+  }
+  .qr-url {
+    font-family: 'Prompt', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #6D28D9;
+    margin-top: 2px;
+  }
+
+  .check-card {
+    background: linear-gradient(135deg, #2E1065 0%, #4C1D95 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px rgba(46, 16, 101, 0.14);
+  }
+  .check-card h3 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FCD34D;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 19px;
+    line-height: 1.38;
+    color: #F5F3FF;
+  }
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2.5px solid #FCD34D;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .help-note {
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 4px solid #F59E0B;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 17px;
+    color: #FEF3C7;
+    line-height: 1.38;
+  }
+
+  /* Footer */
+  .footer {
+    background: #EDE9FE;
+    border-top: 2px solid #DDD6FE;
+    padding: 12px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #4C1D95;
+  }
+  .footer strong {
+    font-weight: 700;
+  }
+  .footer .sub {
+    font-size: 13px;
+    color: #5B21B6;
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="faculty-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา · คู่มือเตรียมตัวก่อนวันอบรม
+      </div>
+      <div class="header-row">
+        <div class="header-text">
+          <h1>เตรียมพร้อมก่อนอบรม <span>AI!</span></h1>
+          <div class="subtitle">สมัครบัญชี TH-AI Passport (AiPASS) ล่วงหน้าใน 4 ขั้นตอนง่าย ๆ</div>
+        </div>
+        <!-- Clean Passport Icon Graphic -->
+        <svg width="112" height="112" viewBox="0 0 112 112" fill="none" style="flex-shrink:0;">
+          <rect x="14" y="10" width="84" height="92" rx="16" fill="#FFFFFF" fill-opacity="0.14" stroke="#FCD34D" stroke-width="3"/>
+          <circle cx="56" cy="48" r="20" stroke="#FCD34D" stroke-width="2.8" fill="#4C1D95"/>
+          <ellipse cx="56" cy="48" rx="9" ry="20" stroke="#FDE68A" stroke-width="2"/>
+          <line x1="36" y1="48" x2="76" y2="48" stroke="#FDE68A" stroke-width="2"/>
+          <rect x="34" y="77" width="44" height="8" rx="4" fill="#FCD34D"/>
+          <circle cx="88" cy="24" r="14" fill="#F59E0B"/>
+          <text x="88" y="29" text-anchor="middle" fill="#2E1065" font-family="Prompt, sans-serif" font-size="13" font-weight="800">AI</text>
+        </svg>
+      </div>
+      <div class="meta-bar">
+        <div class="meta-chip">📅 <strong>วันพฤหัสบดีที่ 24 ธันวาคม 2569</strong></div>
+        <div class="meta-chip">⏰ ลงทะเบียน <strong>08:30 – 09:00 น.</strong></div>
+        <div class="meta-chip">👨‍🏫 วิทยากร: <strong>นายวิทยา สุนสะดี</strong></div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- Quick Prep Strip -->
+      <div class="prep-strip">
+        <div class="prep-box">
+          <div class="prep-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+            คุณสมบัติผู้สมัคร
+          </div>
+          <div class="prep-val">สัญชาติไทย อายุ 15 ปีขึ้นไป<br/>ใช้ได้ฟรีผ่านโครงการภาครัฐ</div>
+        </div>
+        <div class="prep-box gold">
+          <div class="prep-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.4"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            สิ่งที่ควรเตรียมมาในวันอบรม
+          </div>
+          <div class="bring-pills">
+            <span class="bring-pill">💻 โน้ตบุ๊ก / แท็บเล็ต</span>
+            <span class="bring-pill">📱 มือถือที่มีแอป ทางรัฐ หรือ ThaID</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Steps -->
+      <div class="section-head">
+        <h2>🚀 4 ขั้นตอนสมัคร TH-AI Passport (AiPASS) ล่วงหน้า</h2>
+        <span class="tag">ใช้เวลาเพียง 5–10 นาที</span>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-num"><small>STEP</small><span>1</span></div>
+          <div class="step-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 10.5l1.8 1.8 3.5-3.8" stroke="#D97706" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <div class="step-body">
+            <h3>เตรียมแอปยืนยันตัวตนภาครัฐบนมือถือ</h3>
+            <p>ติดตั้งและลงทะเบียนแอป <strong>"ทางรัฐ"</strong> หรือ <strong>"ThaID"</strong> ให้เรียบร้อยพร้อมใช้งาน <em>(หากมีแอปและยืนยันตัวตนไว้แล้ว สามารถข้ามไปขั้นตอนที่ 2 ได้เลยครับ)</em></p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-num"><small>STEP</small><span>2</span></div>
+          <div class="step-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="step-body">
+            <h3>เข้าเว็บไซต์และลงทะเบียนด้วยอีเมลส่วนตัว</h3>
+            <p>เปิดเบราว์เซอร์ไปที่ <span class="url-badge">https://de.aipass.net</span> (หรือสแกน QR Code ด้านล่าง) แล้วสมัครเข้าใช้งานด้วย <strong>อีเมลส่วนตัวเท่านั้น</strong> (Google / Microsoft / Apple ส่วนตัว — ไม่แนะนำให้ใช้อีเมลองค์กร)</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-num"><small>STEP</small><span>3</span></div>
+          <div class="step-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" stroke="#16A34A" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="step-body">
+            <h3>ยืนยันตัวตนผ่านแอป "ทางรัฐ" หรือ "ThaID"</h3>
+            <p>ทำตามขั้นตอนยืนยันตัวตนบนหน้าจอ ตั้งค่าโปรไฟล์ แล้วทดสอบเข้าสู่หน้าเลือกโมเดล AI (ใช้งานได้กว่า 30+ โมเดล รวมถึงโมเดลภาษาไทย <strong>Pathumma LLM</strong>)</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card highlight">
+          <div class="step-num gold"><small>BONUS</small><span>4</span></div>
+          <div class="step-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#FDE68A"/>
+            </svg>
+          </div>
+          <div class="step-body">
+            <h3>ดูคลิปสั้นเก็บ 1,000 คะแนน ปลดล็อก Enterprise <span class="badge-opt">ทำล่วงหน้าหรือทำในห้องก็ได้</span></h3>
+            <p>เข้าเมนู <strong>Learn • Earn • Plern</strong> ดูคลิปวิดีโอสั้นสะสมให้ครบ <strong>1,000 คะแนน</strong> เพื่อกดรับสิทธิ์ <strong>Gemini Enterprise for AiPASS</strong> <em>(ในวันอบรมมีช่วงเวลา 15 นาทีให้ทำพร้อมกันด้วยครับ)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom QR + Checklist -->
+      <div class="bottom-grid">
+        <div class="qr-card">
+          <div class="qr-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" width="145" height="145" class="qr-svg"><g transform="scale(5)"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#2e1065" d="M2 2.5h7m1 0h1m1 0h3m1 0h1m1 0h1m1 0h7m-25 1h1m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m5 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-13 1h1m2 0h1m-16 1h1m1 0h1m3 0h2m3 0h2m2 0h1m3 0h1m2 0h1m1 0h1m-25 1h4m4 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h2m1 0h1m2 0h2m2 0h4m1 0h1m2 0h5m1 0h1m-22 1h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-21 1h2m1 0h3m1 0h2m5 0h5m4 0h1m-23 1h1m1 0h1m3 0h1m5 0h3m1 0h2m3 0h2m-25 1h4m2 0h3m2 0h1m1 0h1m1 0h2m4 0h2m1 0h1m-22 1h1m3 0h2m9 0h4m-22 1h2m2 0h1m1 0h1m1 0h1m1 0h11m2 0h1m-16 1h3m1 0h1m2 0h2m3 0h1m3 0h1m-25 1h7m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m3 0h3m2 0h2m3 0h1m2 0h1m-24 1h1m1 0h3m1 0h1m6 0h8m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h2m-25 1h1m5 0h1m2 0h1m3 0h1m2 0h1m2 0h2m-21 1h7m1 0h6m2 0h1m1 0h1m2 0h1m2 0h1"/></g></svg>
+
+          </div>
+          <div class="qr-title">สแกนเพื่อสมัครทันที</div>
+          <div class="qr-url">de.aipass.net</div>
+        </div>
+
+        <div class="check-card">
+          <div>
+            <h3>✅ เช็กลิสต์ก่อนเข้าห้องอบรม</h3>
+            <ul class="check-list">
+              <li><span class="check-box"></span><span>ล็อกอินเข้า <strong>de.aipass.net</strong> และเห็นหน้าเลือกโมเดล AI แล้ว</span></li>
+              <li><span class="check-box"></span><span>ลองเข้าเมนู <strong>Learn • Earn • Plern</strong> เพื่อเก็บ 1,000 คะแนน (ทำล่วงหน้าหรือทำในห้องก็ได้)</span></li>
+              <li><span class="check-box"></span><span>เตรียม <strong>โจทย์งานประจำหรือหัวข้อ R2R</strong> ที่อยากลองฝึก (ไม่ใส่ชื่อบุคคลจริง/ข้อมูลลับ)</span></li>
+            </ul>
+          </div>
+          <div class="help-note">
+            💡 <strong>ติดขัดขั้นตอนไหนไม่ต้องกังวล!</strong> สามารถมาถึงห้องอบรมช่วงลงทะเบียน <strong>08:30 – 09:00 น.</strong> เพื่อรับคำแนะนำและช่วยสมัครหน้างานได้เลยครับ
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div><strong>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</strong> (School of Medical Sciences, University of Phayao)</div>
+      <div class="sub">เงื่อนไขสิทธิ์และโควต้าเป็นไปตามประกาศล่าสุดบน de.aipass.net · ยึดหลัก PDPA ไม่ป้อนข้อมูลส่วนบุคคลจริง</div>
+    </footer>
+  </div>
+</body>
+</html>
