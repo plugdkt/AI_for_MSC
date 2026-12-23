@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard สรุปงบประมาณ ภาควิชาตัวอย่าง ก (Dept-A) ปีงบประมาณ 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+    background: #F5F3FF;
+    color: #1E1B4B;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #2E1065 0%, #4C1D95 60%, #6D28D9 100%);
+    color: #FFFFFF;
+    padding: 22px 36px;
+    border-bottom: 5px solid #F59E0B;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  header h1 { font-family: 'Prompt', sans-serif; font-size: 24px; font-weight: 800; }
+  header p { font-size: 14.5px; color: #EDE9FE; margin-top: 4px; }
+  .head-badge {
+    background: #FEF3C7; color: #92400E;
+    font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px;
+  }
+
+  .container { max-width: 1280px; margin: 22px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 18px; }
+
+  /* Data Audit Alert */
+  .audit-alert {
+    background: #FEF2F2;
+    border: 2px solid #EF4444;
+    border-left: 8px solid #DC2626;
+    border-radius: 14px;
+    padding: 14px 20px;
+    color: #7F1D1D;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .audit-alert strong { color: #991B1B; font-family: 'Prompt', sans-serif; }
+
+  /* Filter bar */
+  .filter-bar {
+    background: #FFFFFF; border: 1.5px solid #DDD6FE; border-radius: 14px;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .filter-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btns button {
+    border: 1.5px solid #C4B5FD; background: #FAF8FF; color: #4C1D95;
+    font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 13.5px;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btns button.active, .filter-btns button:hover {
+    background: #4C1D95; color: #FFFFFF; border-color: #4C1D95;
+  }
+  .search-input {
+    border: 1.5px solid #C4B5FD; border-radius: 999px;
+    padding: 6px 14px; font-family: 'Sarabun', sans-serif; font-size: 14.5px;
+    width: 240px; outline: none;
+  }
+  .search-input:focus { border-color: #6D28D9; }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .kpi-card {
+    background: #FFFFFF; border: 1.5px solid #E9D5FF; border-top: 5px solid #6D28D9;
+    border-radius: 16px; padding: 16px 20px;
+    box-shadow: 0 6px 18px rgba(46,16,101,0.05);
+  }
+  .kpi-card.green { border-top-color: #10B981; }
+  .kpi-card.gold { border-top-color: #F59E0B; }
+  .kpi-card.red { border-top-color: #EF4444; }
+  .kpi-label { font-family: 'Prompt', sans-serif; font-size: 13.5px; color: #6B7280; font-weight: 600; }
+  .kpi-val { font-family: 'Prompt', sans-serif; font-size: 27px; font-weight: 800; color: #2E1065; margin: 6px 0 4px 0; }
+  .kpi-sub { font-size: 13.5px; color: #4B5563; }
+
+  /* Charts */
+  .charts-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+  .charts-row-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (max-width: 920px) { .charts-row { grid-template-columns: 1fr; } }
+  .panel {
+    background: #FFFFFF; border: 1.5px solid #E9D5FF; border-radius: 16px;
+    padding: 18px 20px; box-shadow: 0 6px 18px rgba(46,16,101,0.05);
+  }
+  .panel h2 { font-family: 'Prompt', sans-serif; font-size: 16.5px; color: #2E1065; margin-bottom: 12px; }
+  .chart-wrap { position: relative; height: 280px; }
+  .chart-wrap-tall { position: relative; height: 260px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: #4C1D95; color: #FFFFFF; font-family: 'Prompt', sans-serif; font-weight: 600;
+    padding: 10px 10px; text-align: left; white-space: nowrap;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid #EDE9FE; vertical-align: middle; }
+  tr:nth-child(even) td { background: #FAF8FF; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .center { text-align: center; }
+  .cat-tag {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    padding: 2px 9px; border-radius: 999px; background: #EDE9FE; color: #4C1D95; white-space: nowrap;
+  }
+  .bar-bg { width: 90px; height: 8px; background: #E5E7EB; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; }
+  .bar-fill { height: 100%; border-radius: 999px; background: #6D28D9; }
+  .bar-fill.full { background: #10B981; }
+  .bar-fill.zero { background: #EF4444; }
+  .status-pill {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .st-done { background: #D1FAE5; color: #065F46; }
+  .st-prog { background: #FEF3C7; color: #92400E; }
+  .st-none { background: #FEE2E2; color: #991B1B; }
+  .st-zero { background: #E5E7EB; color: #4B5563; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>📊 Dashboard สรุปงบประมาณ ภาควิชาตัวอย่าง ก (Dept-A) ประจำปีงบประมาณ 2569</h1>
+      <p>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา · สร้างจากไฟล์ Excel "สรุปงบประมาณ-ภาควิชาตัวอย่าง-69-Demo.xlsx" (ปกปิดชื่อหน่วยงานแล้ว) (28 รายการ · ต.ค. 68 – ก.ย. 69)</p>
+    </div>
+    <span class="head-badge">✨ วิเคราะห์ &amp; สร้างด้วย AI</span>
+  </header>
+
+  <main class="container">
+    <!-- Audit Alert -->
+    <div class="audit-alert">
+      <strong>🔍 ตรวจพบจุดผิดปกติในสูตร Excel ต้นฉบับ!</strong> ช่อง <code>Q31</code> (ยอดรวมเดือน <strong>ส.ค. 69</strong>) <strong>ไม่มีสูตร <code>=SUM(Q3:Q30)</code></strong> ทำให้ตกหล่นยอดเบิกจ่าย 3 รายการรวม <strong>56,499.35 บาท</strong> (ค่าซ่อมแซม 8,499.35 + ค่าใช้สอยอื่น ๆ 40,000 + ครุภัณฑ์งานบ้าน 8,000) ส่งผลให้ช่อง <code>S31</code> แสดงยอดคงเหลือเกินจริงเป็น 577,938.52 บาท — <strong>Dashboard นี้คำนวณยอดที่ถูกต้องให้แล้วคือ เบิกจ่ายจริง 2,344,552.03 บาท และคงเหลือจริง 521,439.17 บาท</strong> (รวมรายการปรับลด/คืนงบ: -5,550 บ. เม.ย. 69 และ -31,820 บ. ก.ค. 69)
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-btns" id="filterBtns">
+        <button class="active" onclick="setFilter('ALL', this)">ทั้งหมด (28 รายการ)</button>
+        <button onclick="setFilter('ค่าครุภัณฑ์', this)">🖥️ ค่าครุภัณฑ์</button>
+        <button onclick="setFilter('โครงการ', this)">🎓 โครงการ (10)</button>
+        <button onclick="setFilter('ค่าตอบแทนและใช้สอย', this)">💼 ค่าตอบแทน/ใช้สอย</button>
+        <button onclick="setFilter('ค่าวัสดุ', this)">🧪 ค่าวัสดุ</button>
+        <button onclick="setFilter('REMAINING', this)">⚠️ เฉพาะที่ยังมีงบคงเหลือ</button>
+      </div>
+      <input class="search-input" type="text" id="searchInput" placeholder="🔎 ค้นหาชื่อรายการ/โครงการ..." oninput="render()" />
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">💰 งบประมาณรวมสุทธิ (หลังโอน)</div>
+        <div class="kpi-val" id="kpiTotal">-</div>
+        <div class="kpi-sub" id="kpiTotalSub">-</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">✅ เบิกจ่ายแล้วจริง</div>
+        <div class="kpi-val" id="kpiSpent">-</div>
+        <div class="kpi-sub" id="kpiSpentSub">-</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">🏦 งบประมาณคงเหลือจริง</div>
+        <div class="kpi-val" id="kpiRem">-</div>
+        <div class="kpi-sub" id="kpiRemSub">-</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">⏳ รายการที่ยังไม่เบิกจ่ายเลย (0%)</div>
+        <div class="kpi-val" id="kpiZero">-</div>
+        <div class="kpi-sub" id="kpiZeroSub">-</div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-row">
+      <div class="panel">
+        <h2>📅 ยอดเบิกจ่ายรายเดือน (ต.ค. 68 – ก.ย. 69) — รวมยอด ส.ค. 69 ที่ตกหล่นแล้ว</h2>
+        <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>🍩 สัดส่วนงบประมาณรวมแยกตามหมวดรายจ่าย</h2>
+        <div class="chart-wrap"><canvas id="catChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row-2">
+      <div class="panel">
+        <h2>📌 Top 8 รายการที่ยังมีงบประมาณคงเหลือมากที่สุด (บาท)</h2>
+        <div class="chart-wrap-tall"><canvas id="remChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Full Table -->
+    <div class="panel">
+      <h2>📋 ตารางรายละเอียดงบประมาณ (<span id="rowCount">28</span> รายการ)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">#</th>
+              <th>รายการ</th>
+              <th>หมวด</th>
+              <th class="num">งบต้นปี</th>
+              <th class="num">โอนสุทธิ</th>
+              <th class="num">งบประมาณรวม</th>
+              <th class="num">เบิกจ่ายจริง</th>
+              <th class="num">คงเหลือจริง</th>
+              <th class="center">% เบิกจ่าย</th>
+              <th class="center">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const MONTHS = ["ต.ค. 68", "พ.ย. 68", "ธ.ค. 68", "ม.ค. 69", "ก.พ. 69", "มี.ค. 69", "เม.ย. 69", "พ.ค. 69", "มิ.ย. 69", "ก.ค. 69", "ส.ค. 69", "ก.ย. 69"];
+  const DATA = [{"no": 1, "name": "ค่าตอบแทนการสอน", "cat": "ค่าตอบแทนและใช้สอย", "init": 40000.0, "t_out": 0, "t_in": 0, "total": 40000.0, "spent": 5000, "rem": 35000.0, "m": [0, 0, 5000, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 2, "name": "ค่าตอบแทนนิสิตช่วยงาน", "cat": "ค่าตอบแทนและใช้สอย", "init": 15000.0, "t_out": 0, "t_in": 10000, "total": 25000.0, "spent": 15000, "rem": 10000.0, "m": [0, 3840, 0, 3000, 0, 8160, 0, 0, 0, 0, 0, 0]}, {"no": 3, "name": "ค่าปฏิบัติงานนอกเวลาทำการ (OT เจ้าหน้าที่)", "cat": "ค่าตอบแทนและใช้สอย", "init": 40000.0, "t_out": 0, "t_in": 0, "total": 40000.0, "spent": 24890, "rem": 15110.0, "m": [7890, 0, 5000, 6000, 6000, 0, 0, 0, 0, 0, 0, 0]}, {"no": 4, "name": "ค่าจัดประชุม", "cat": "ค่าตอบแทนและใช้สอย", "init": 0, "t_out": 35000, "t_in": 40000, "total": 5000, "spent": 0, "rem": 5000, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 5, "name": "ค่าเบี้ยเลี้ยง ค่าที่พัก และค่าพาหนะ", "cat": "ค่าตอบแทนและใช้สอย", "init": 360000.0, "t_out": 95678, "t_in": 0, "total": 264322.0, "spent": 163426.68, "rem": 100895.32, "m": [14350, 0, 4500, 1500, 0, 10500, 61260, 67590, 3726.68, 0, 0, 0]}, {"no": 6, "name": "ค่าซ่อมแซม/ค่าซ่อมบำรุงรักษา", "cat": "ค่าตอบแทนและใช้สอย", "init": 75000.0, "t_out": 0, "t_in": 0, "total": 75000.0, "spent": 27999.35, "rem": 47000.65, "m": [0, 0, 19500, 0, 0, 0, 0, 0, 0, 0, 8499.35, 0]}, {"no": 7, "name": "ค่าวัสดุการศึกษา (ของสด)", "cat": "ค่าวัสดุ", "init": 20000.0, "t_out": 0, "t_in": 0, "total": 20000.0, "spent": 9119, "rem": 10881.0, "m": [0, 0, 0, 0, 0, 9119, 0, 0, 0, 0, 0, 0]}, {"no": 8, "name": "ค่าวัสดุวิทยาศาสตร์หรือการแพทย์ (รวม IS)", "cat": "ค่าวัสดุ", "init": 50000.0, "t_out": 50000, "t_in": 0, "total": 0.0, "spent": 0, "rem": 0.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 9, "name": "ค่าวัสดุวิทยาศาสตร์หรือการแพทย์", "cat": "ค่าวัสดุ", "init": 0, "t_out": 0, "t_in": 163017, "total": 163017, "spent": 163000, "rem": 17, "m": [0, 0, 0, 163000, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 10, "name": "ค่าใช้สอยอื่น ๆ", "cat": "ค่าตอบแทนและใช้สอย", "init": 6787.2, "t_out": 0, "t_in": 35000, "total": 41787.2, "spent": 40000, "rem": 1787.2, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40000, 0]}, {"no": 11, "name": "ค่าวัสดุการเกษตร", "cat": "ค่าวัสดุ", "init": 8000.0, "t_out": 8000, "t_in": 0, "total": 0.0, "spent": 0, "rem": 0.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 12, "name": "ค่าวัสดุงานบ้านงานครัว", "cat": "ค่าวัสดุ", "init": 0, "t_out": 0, "t_in": 0, "total": 0, "spent": 0, "rem": 0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 13, "name": "ค่าวัสดุไฟฟ้าและวิทยุ", "cat": "ค่าวัสดุ", "init": 5000.0, "t_out": 0, "t_in": 0, "total": 5000.0, "spent": 5000, "rem": 0.0, "m": [0, 0, 0, 5000, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 14, "name": "ค่าวัสดุเวชภัณฑ์ยา", "cat": "ค่าวัสดุ", "init": 4000.0, "t_out": 0, "t_in": 0, "total": 4000.0, "spent": 4000, "rem": 0.0, "m": [0, 0, 0, 0, 0, 4000, 0, 0, 0, 0, 0, 0]}, {"no": 15, "name": "ค่าวัสดุสำนักงาน", "cat": "ค่าวัสดุ", "init": 65000.0, "t_out": 3200, "t_in": 16000, "total": 77800.0, "spent": 4800, "rem": 73000.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 4800, 0, 0, 0]}, {"no": 16, "name": "ครุภัณฑ์งานบ้านงานครัว", "cat": "ค่าครุภัณฑ์", "init": 50000.0, "t_out": 42000, "t_in": 80000, "total": 88000.0, "spent": 88000, "rem": 0.0, "m": [0, 0, 0, 0, 80000, 0, 0, 0, 0, 0, 8000, 0]}, {"no": 17, "name": "ครุภัณฑ์สำนักงาน", "cat": "ค่าครุภัณฑ์", "init": 0, "t_out": 0, "t_in": 43600, "total": 43600, "spent": 17000, "rem": 26600, "m": [0, 0, 0, 0, 0, 0, 0, 0, 17000, 0, 0, 0]}, {"no": 18, "name": "ครุภัณฑ์การศึกษา", "cat": "ค่าครุภัณฑ์", "init": 450000.0, "t_out": 0, "t_in": 782465, "total": 1232465.0, "spent": 1098180, "rem": 134285.0, "m": [0, 0, 0, 0, 0, 1130000, 0, 0, 0, -31820, 0, 0]}, {"no": 19, "name": "โครงการตรวจประเมินการประกันคุณภาพการศึกษา (AUN-QA) หลักสูตรตัวอย่าง", "cat": "โครงการ", "init": 10000.0, "t_out": 0, "t_in": 0, "total": 10000.0, "spent": 0, "rem": 10000.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 20, "name": "โครงการปัจฉิมนิเทศนิสิต ภาควิชาตัวอย่าง ก", "cat": "โครงการ", "init": 36000.0, "t_out": 0, "t_in": 0, "total": 36000.0, "spent": 30450, "rem": 5550.0, "m": [0, 0, 0, 0, 36000, 0, -5550, 0, 0, 0, 0, 0]}, {"no": 21, "name": "โครงการสหกิจศึกษา หลักสูตรตัวอย่าง", "cat": "โครงการ", "init": 300000.0, "t_out": 0, "t_in": 0, "total": 300000.0, "spent": 298687, "rem": 1313.0, "m": [0, 0, 0, 0, 0, 298687, 0, 0, 0, 0, 0, 0]}, {"no": 22, "name": "โครงการพัฒนาทักษะความเป็นผู้นำและการทำงานเป็นทีมให้แก่นิสิต (ทุติยนิเทศ)", "cat": "โครงการ", "init": 15000.0, "t_out": 0, "t_in": 0, "total": 15000.0, "spent": 15000, "rem": 0.0, "m": [0, 0, 0, 0, 0, 0, 0, 15000, 0, 0, 0, 0]}, {"no": 23, "name": "โครงการศึกษาดูงานนอกสถานที่ของนิสิต หลักสูตรตัวอย่าง", "cat": "โครงการ", "init": 180000.0, "t_out": 0, "t_in": 0, "total": 180000.0, "spent": 180000, "rem": 0.0, "m": [180000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 24, "name": "โครงการบริการวิชาการ หลักสูตรตัวอย่าง", "cat": "โครงการ", "init": 20000.0, "t_out": 0, "t_in": 0, "total": 20000.0, "spent": 0, "rem": 20000.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 25, "name": "โครงการส่งเสริมและพัฒนาการเรียนการสอนปรีคลินิก", "cat": "โครงการ", "init": 25000.0, "t_out": 0, "t_in": 0, "total": 25000.0, "spent": 0, "rem": 25000.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 26, "name": "โครงการทวนสอบเทคนิคปฏิบัติการวิทยาศาสตร์", "cat": "โครงการ", "init": 40000.0, "t_out": 0, "t_in": 0, "total": 40000.0, "spent": 40000, "rem": 0.0, "m": [0, 0, 0, 0, 0, 0, 0, 0, 40000, 0, 0, 0]}, {"no": 27, "name": "โครงการกีฬาและสานสัมพันธ์นิสิต ภาควิชาตัวอย่าง ก", "cat": "โครงการ", "init": 65000.0, "t_out": 0, "t_in": 0, "total": 65000.0, "spent": 65000, "rem": 0.0, "m": [0, 65000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"no": 28, "name": "โครงการปรับปรุงหลักสูตร ภาควิชาตัวอย่าง ก", "cat": "โครงการ", "init": 50000.0, "t_out": 0, "t_in": 0, "total": 50000.0, "spent": 50000, "rem": 0.0, "m": [0, 0, 0, 0, 50000, 0, 0, 0, 0, 0, 0, 0]}];
+
+  let currentFilter = 'ALL';
+  let monthlyChart, catChart, remChart;
+
+  function fmt(n) {
+    return n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('#filterBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const rows = DATA.filter(r => {
+      if (currentFilter === 'REMAINING' && r.rem <= 0) return false;
+      if (currentFilter !== 'ALL' && currentFilter !== 'REMAINING' && r.cat !== currentFilter) return false;
+      if (q && !r.name.toLowerCase().includes(q) && !r.cat.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const total = rows.reduce((s, r) => s + r.total, 0);
+    const init = rows.reduce((s, r) => s + r.init, 0);
+    const netT = rows.reduce((s, r) => s + (r.t_in - r.t_out), 0);
+    const spent = rows.reduce((s, r) => s + r.spent, 0);
+    const rem = rows.reduce((s, r) => s + r.rem, 0);
+    const pct = total > 0 ? (spent / total * 100) : 0;
+    const zeroItems = rows.filter(r => r.total > 0 && r.spent === 0);
+    const zeroSum = zeroItems.reduce((s, r) => s + r.total, 0);
+
+    document.getElementById('kpiTotal').textContent = fmt(total) + ' บ.';
+    document.getElementById('kpiTotalSub').textContent = `งบต้นปี ${fmt(init)} | โอนสุทธิ ${netT >= 0 ? '+' : ''}${fmt(netT)}`;
+    document.getElementById('kpiSpent').textContent = fmt(spent) + ' บ.';
+    document.getElementById('kpiSpentSub').textContent = `คิดเป็น ${pct.toFixed(1)}% ของงบประมาณรวม`;
+    document.getElementById('kpiRem').textContent = fmt(rem) + ' บ.';
+    document.getElementById('kpiRemSub').textContent = `คงเหลือ ${(100 - pct).toFixed(1)}% จากงบทั้งหมด`;
+    document.getElementById('kpiZero').textContent = `${zeroItems.length} รายการ`;
+    document.getElementById('kpiZeroSub').textContent = `วงเงินรอเบิกจ่ายรวม ${fmt(zeroSum)} บาท`;
+    document.getElementById('rowCount').textContent = rows.length;
+
+    // Monthly totals
+    const mTotals = MONTHS.map((_, i) => rows.reduce((s, r) => s + r.m[i], 0));
+    if (monthlyChart) monthlyChart.destroy();
+    monthlyChart = new Chart(document.getElementById('monthlyChart'), {
+      type: 'bar',
+      data: {
+        labels: MONTHS,
+        datasets: [{
+          label: 'เบิกจ่ายรายเดือน (บาท)',
+          data: mTotals,
+          backgroundColor: mTotals.map((v, i) => v < 0 ? '#EF4444' : (i === 10 ? '#F59E0B' : 'rgba(109, 40, 217, 0.85)')),
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => fmt(ctx.raw) + ' บาท' } }
+        }
+      }
+    });
+
+    // Category doughnut
+    const cats = ['ค่าครุภัณฑ์', 'โครงการ', 'ค่าตอบแทนและใช้สอย', 'ค่าวัสดุ'];
+    const catTotals = cats.map(c => rows.filter(r => r.cat === c).reduce((s, r) => s + r.total, 0));
+    if (catChart) catChart.destroy();
+    catChart = new Chart(document.getElementById('catChart'), {
+      type: 'doughnut',
+      data: {
+        labels: cats,
+        datasets: [{
+          data: catTotals,
+          backgroundColor: ['#4C1D95', '#F59E0B', '#10B981', '#3B82F6'],
+          borderWidth: 2, borderColor: '#FFFFFF'
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmt(ctx.raw)} บ.` } }
+        }
+      }
+    });
+
+    // Top 8 remaining
+    const topRem = [...rows].filter(r => r.rem > 0).sort((a, b) => b.rem - a.rem).slice(0, 8);
+    if (remChart) remChart.destroy();
+    remChart = new Chart(document.getElementById('remChart'), {
+      type: 'bar',
+      data: {
+        labels: topRem.map(r => r.name.length > 42 ? r.name.slice(0, 42) + '…' : r.name),
+        datasets: [{
+          label: 'คงเหลือ (บาท)',
+          data: topRem.map(r => r.rem),
+          backgroundColor: '#F59E0B',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => fmt(ctx.raw) + ' บาท' } }
+        }
+      }
+    });
+
+    // Table
+    document.getElementById('tableBody').innerHTML = rows.map(r => {
+      const p = r.total > 0 ? Math.min(100, Math.max(0, r.spent / r.total * 100)) : 0;
+      const net = r.t_in - r.t_out;
+      let st = '<span class="status-pill st-prog">กำลังเบิกจ่าย</span>';
+      let barCls = '';
+      if (r.total === 0) { st = '<span class="status-pill st-zero">งบ 0 / โอนออก</span>'; barCls = 'zero'; }
+      else if (r.rem <= 0.01) { st = '<span class="status-pill st-done">เบิกครบ 100%</span>'; barCls = 'full'; }
+      else if (r.spent === 0) { st = '<span class="status-pill st-none">ยังไม่เบิก</span>'; barCls = 'zero'; }
+      return `
+        <tr>
+          <td class="center">${r.no}</td>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="cat-tag">${r.cat}</span></td>
+          <td class="num">${fmt(r.init)}</td>
+          <td class="num" style="color:${net > 0 ? '#059669' : (net < 0 ? '#DC2626' : '#6B7280')}">${net === 0 ? '-' : (net > 0 ? '+' : '') + fmt(net)}</td>
+          <td class="num"><strong>${fmt(r.total)}</strong></td>
+          <td class="num">${fmt(r.spent)}</td>
+          <td class="num" style="font-weight:700; color:${r.rem > 0 ? '#B45309' : '#059669'}">${fmt(r.rem)}</td>
+          <td class="center">
+            <div class="bar-bg"><div class="bar-fill ${barCls}" style="width:${p.toFixed(0)}%"></div></div>
+            <div style="font-size:12px; color:#4B5563;">${p.toFixed(0)}%</div>
+          </td>
+          <td class="center">${st}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  render();
+</script>
+</body>
+</html>

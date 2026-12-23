@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard สรุปผลการดำเนินงานสายสนับสนุน (ข้อมูลสมมติ — Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+    background: #F5F3FF;
+    color: #1E1B4B;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #2E1065 0%, #4C1D95 60%, #6D28D9 100%);
+    color: #FFFFFF;
+    padding: 24px 36px;
+    border-bottom: 5px solid #F59E0B;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  header h1 { font-family: 'Prompt', sans-serif; font-size: 24px; font-weight: 800; }
+  header p { font-size: 14.5px; color: #EDE9FE; margin-top: 4px; }
+  .badge-demo {
+    background: #FEF3C7; color: #92400E;
+    font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px;
+  }
+
+  .container { max-width: 1220px; margin: 24px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 20px; }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: #FFFFFF; border: 1.5px solid #DDD6FE; border-radius: 14px; padding: 12px 18px;
+  }
+  .filter-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btns button {
+    border: 1.5px solid #C4B5FD; background: #FAF8FF; color: #4C1D95;
+    font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px;
+    padding: 6px 16px; border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btns button.active, .filter-btns button:hover {
+    background: #4C1D95; color: #FFFFFF; border-color: #4C1D95;
+  }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .kpi-card {
+    background: #FFFFFF; border: 1.5px solid #E9D5FF; border-top: 5px solid #6D28D9;
+    border-radius: 16px; padding: 18px 20px;
+    box-shadow: 0 6px 18px rgba(46,16,101,0.05);
+  }
+  .kpi-card.gold { border-top-color: #F59E0B; }
+  .kpi-card.green { border-top-color: #10B981; }
+  .kpi-card.blue { border-top-color: #2563EB; }
+  .kpi-label { font-family: 'Prompt', sans-serif; font-size: 14px; color: #6B7280; font-weight: 600; }
+  .kpi-val { font-family: 'Prompt', sans-serif; font-size: 30px; font-weight: 800; color: #2E1065; margin: 6px 0 4px 0; }
+  .kpi-sub { font-size: 13.5px; color: #4B5563; }
+
+  .charts-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: #FFFFFF; border: 1.5px solid #E9D5FF; border-radius: 16px;
+    padding: 20px; box-shadow: 0 6px 18px rgba(46,16,101,0.05);
+  }
+  .panel h2 { font-family: 'Prompt', sans-serif; font-size: 17px; color: #2E1065; margin-bottom: 14px; }
+  .chart-wrap { position: relative; height: 290px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th {
+    background: #4C1D95; color: #FFFFFF; font-family: 'Prompt', sans-serif;
+    padding: 10px 12px; text-align: left;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid #EDE9FE; }
+  tr:nth-child(even) td { background: #FAF8FF; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>📊 Dashboard สรุปผลการดำเนินงานสายสนับสนุน ประจำปีงบประมาณ 2569</h1>
+      <p>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา · ตัวอย่างผลลัพธ์จาก TH-AI Passport (ข้อมูลสมมติ 100% ปลอดภัย PDPA)</p>
+    </div>
+    <span class="badge-demo">✨ สร้างด้วย AI · ไฟล์ HTML เดี่ยว</span>
+  </header>
+
+  <main class="container">
+    <div class="filter-bar">
+      <div style="font-family:'Prompt',sans-serif; font-weight:700; color:#2E1065;">🔎 กรองตามไตรมาส:</div>
+      <div class="filter-btns" id="filterBtns">
+        <button class="active" onclick="setQuarter('ALL', this)">ทั้งปี (Q1–Q4)</button>
+        <button onclick="setQuarter('Q1', this)">ไตรมาส 1</button>
+        <button onclick="setQuarter('Q2', this)">ไตรมาส 2</button>
+        <button onclick="setQuarter('Q3', this)">ไตรมาส 3</button>
+        <button onclick="setQuarter('Q4', this)">ไตรมาส 4</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">📄 ใบขอซื้อพัสดุรวม</div>
+        <div class="kpi-val" id="kpiOrders">-</div>
+        <div class="kpi-sub">เรื่องในช่วงเวลาที่เลือก</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">💰 งบเบิกจ่ายวัสดุรวม</div>
+        <div class="kpi-val" id="kpiBudget">-</div>
+        <div class="kpi-sub">บาท (ยอดรวมภาพรวมสมมติ)</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">⏱️ เวลาดำเนินการเฉลี่ย</div>
+        <div class="kpi-val" id="kpiDays">-</div>
+        <div class="kpi-sub">วันทำการ (เป้าหมาย ≤ 5 วัน)</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">⭐ คะแนนความพึงพอใจเฉลี่ย</div>
+        <div class="kpi-val" id="kpiSat">-</div>
+        <div class="kpi-sub">ร้อยละ (แนวโน้มเพิ่มขึ้นต่อเนื่อง)</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="panel">
+        <h2>💰 งบประมาณเบิกจ่ายวัสดุรายเดือน (บาท)</h2>
+        <div class="chart-wrap"><canvas id="budgetChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>📈 เวลาดำเนินการเฉลี่ย (วัน) vs ความพึงพอใจ (%)</h2>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📋 ตารางข้อมูลรายละเอียดรายเดือน</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>เดือน</th>
+              <th class="center">ไตรมาส</th>
+              <th class="num">ใบขอซื้อ (เรื่อง)</th>
+              <th class="num">เวลาเฉลี่ย (วัน)</th>
+              <th class="num">งบเบิกจ่าย (บาท)</th>
+              <th class="num">คำขอซ่อม IT/แล็บ (ครั้ง)</th>
+              <th class="num">ความพึงพอใจ (%)</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const RAW_DATA = [
+    { m: 'ต.ค. 68', q: 'Q1', orders: 38, days: 11.5, budget: 84500, repair: 24, sat: 81.0 },
+    { m: 'พ.ย. 68', q: 'Q1', orders: 45, days: 12.2, budget: 112000, repair: 31, sat: 80.5 },
+    { m: 'ธ.ค. 68', q: 'Q1', orders: 42, days: 12.8, budget: 98400, repair: 28, sat: 79.8 },
+    { m: 'ม.ค. 69', q: 'Q2', orders: 50, days: 11.0, budget: 126000, repair: 35, sat: 82.4 },
+    { m: 'ก.พ. 69', q: 'Q2', orders: 47, days: 10.4, budget: 118500, repair: 29, sat: 84.0 },
+    { m: 'มี.ค. 69', q: 'Q2', orders: 54, days: 9.8, budget: 145200, repair: 33, sat: 85.2 },
+    { m: 'เม.ย. 69', q: 'Q3', orders: 36, days: 7.5, budget: 79000, repair: 22, sat: 88.0 },
+    { m: 'พ.ค. 69', q: 'Q3', orders: 48, days: 6.4, budget: 115800, repair: 30, sat: 90.2 },
+    { m: 'มิ.ย. 69', q: 'Q3', orders: 52, days: 5.8, budget: 132400, repair: 27, sat: 91.5 },
+    { m: 'ก.ค. 69', q: 'Q4', orders: 49, days: 5.2, budget: 128900, repair: 26, sat: 92.8 },
+    { m: 'ส.ค. 69', q: 'Q4', orders: 56, days: 4.9, budget: 154000, repair: 34, sat: 94.0 },
+    { m: 'ก.ย. 69', q: 'Q4', orders: 63, days: 4.6, budget: 189700, repair: 38, sat: 95.2 }
+  ];
+
+  let budgetChart, trendChart;
+
+  function render(quarter) {
+    const rows = quarter === 'ALL' ? RAW_DATA : RAW_DATA.filter(r => r.q === quarter);
+    const totalOrders = rows.reduce((s, r) => s + r.orders, 0);
+    const totalBudget = rows.reduce((s, r) => s + r.budget, 0);
+    const avgDays = (rows.reduce((s, r) => s + r.days, 0) / rows.length).toFixed(1);
+    const avgSat = (rows.reduce((s, r) => s + r.sat, 0) / rows.length).toFixed(1);
+
+    document.getElementById('kpiOrders').textContent = totalOrders.toLocaleString() + ' เรื่อง';
+    document.getElementById('kpiBudget').textContent = totalBudget.toLocaleString();
+    document.getElementById('kpiDays').textContent = avgDays + ' วัน';
+    document.getElementById('kpiSat').textContent = avgSat + '%';
+
+    document.getElementById('tableBody').innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.m}</strong></td>
+        <td class="center">${r.q}</td>
+        <td class="num">${r.orders}</td>
+        <td class="num">${r.days.toFixed(1)}</td>
+        <td class="num">${r.budget.toLocaleString()}</td>
+        <td class="num">${r.repair}</td>
+        <td class="num">${r.sat.toFixed(1)}%</td>
+      </tr>
+    `).join('');
+
+    const labels = rows.map(r => r.m);
+    if (budgetChart) budgetChart.destroy();
+    budgetChart = new Chart(document.getElementById('budgetChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'งบเบิกจ่าย (บาท)',
+          data: rows.map(r => r.budget),
+          backgroundColor: 'rgba(109, 40, 217, 0.82)',
+          borderColor: '#4C1D95',
+          borderWidth: 1.5,
+          borderRadius: 6
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+
+    if (trendChart) trendChart.destroy();
+    trendChart = new Chart(document.getElementById('trendChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'เวลาดำเนินการเฉลี่ย (วัน)',
+            data: rows.map(r => r.days),
+            borderColor: '#F59E0B',
+            backgroundColor: 'rgba(245, 158, 11, 0.15)',
+            tension: 0.35, yAxisID: 'y', borderWidth: 3, pointRadius: 4
+          },
+          {
+            label: 'ความพึงพอใจ (%)',
+            data: rows.map(r => r.sat),
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            tension: 0.35, yAxisID: 'y1', borderWidth: 3, pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          y: { position: 'left', title: { display: true, text: 'วันทำการ' }, min: 0, max: 15 },
+          y1: { position: 'right', title: { display: true, text: 'ร้อยละ (%)' }, min: 70, max: 100, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
+  }
+
+  function setQuarter(q, btn) {
+    document.querySelectorAll('#filterBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(q);
+  }
+
+  render('ALL');
+</script>
+</body>
+</html>

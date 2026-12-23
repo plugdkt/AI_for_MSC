@@ -140,27 +140,27 @@
     font-size: 21px; color: #EDE9FE; margin-top: 10px; font-weight: 500;
   }
   .cover-cards {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-    margin-top: 24px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    margin-top: 20px;
   }
   .cover-card {
     background: rgba(255,255,255,0.10);
     border: 1.5px solid rgba(255,255,255,0.22);
-    border-radius: 16px;
-    padding: 18px 20px;
+    border-radius: 14px;
+    padding: 14px 18px;
     backdrop-filter: blur(4px);
   }
   .cover-card .num {
     display: inline-block;
     background: #F59E0B; color: #2E1065;
-    font-family: var(--font-head); font-weight: 800; font-size: 13px;
-    padding: 3px 12px; border-radius: 999px; margin-bottom: 10px;
+    font-family: var(--font-head); font-weight: 800; font-size: 12.5px;
+    padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
   }
   .cover-card h3 {
-    font-family: var(--font-head); font-size: 20px; font-weight: 700; color: #FFFFFF;
-    margin-bottom: 6px;
+    font-family: var(--font-head); font-size: 18px; font-weight: 700; color: #FFFFFF;
+    margin-bottom: 4px;
   }
-  .cover-card p { font-size: 15px; color: #E9D5FF; line-height: 1.4; }
+  .cover-card p { font-size: 14px; color: #E9D5FF; line-height: 1.38; }
 
   .cover-meta {
     display: flex; align-items: center; justify-content: space-between;
@@ -386,12 +386,12 @@
   <div class="deck-frame" id="deckFrame">
 
     <!-- ==================== SLIDE 1: COVER ==================== -->
-    <section class="slide cover-slide active" data-title="หน้าปก Live Demo 3 ชุดผ่าน TH-AI Passport"
-      data-notes="เปิดช่วงสาธิตสด (Live Demo): แนะนำผู้เข้าอบรมว่าเรากำลังจะลองใช้งาน TH-AI Passport (de.aipass.net) จริงบนหน้าจอ กับงานประจำที่บุคลากรสายสนับสนุนทำอยู่ทุกวัน 3 เรื่อง ได้แก่ (1) เขียนข้อเสนอ R2R (2) ตรวจเอกสารจัดซื้อ/ใบเสนอราคา และ (3) ร่างและปรับปรุงบันทึกข้อความ โดยย้ำว่าข้อมูลทุกชุดเป็นข้อมูลสมมติ 100% ปลอดภัยตามหลัก PDPA">
+    <section class="slide cover-slide active" data-title="หน้าปก Live Demo 4 ชุดผ่าน TH-AI Passport"
+      data-notes="เปิดช่วงสาธิตสด (Live Demo): แนะนำผู้เข้าอบรมว่าเรากำลังจะลองใช้งาน TH-AI Passport (de.aipass.net) จริงบนหน้าจอ กับงานประจำที่บุคลากรสายสนับสนุนทำอยู่ทุกวัน 4 เรื่อง ได้แก่ (1) เขียนข้อเสนอ R2R (2) ตรวจเอกสารจัดซื้อ/ใบเสนอราคา (3) ร่างและปรับปรุงบันทึกข้อความ และ (4) สร้าง Interactive Dashboard รายงานผู้บริหาร โดยย้ำว่าข้อมูลทุกชุดเป็นข้อมูลสมมติ 100% ปลอดภัยตามหลัก PDPA">
       <div>
         <div class="cover-pill">🚀 ช่วงสาธิตสด (Live Demo) · คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</div>
-        <h1 class="cover-title">ทดลองใช้งานจริงบน <span>TH-AI Passport</span><br/>กับ 3 งานประจำสายสนับสนุน</h1>
-        <div class="cover-sub">จากโจทย์ดิบหน้างาน → สู่โครงร่างพร้อมใช้งานบนแพลตฟอร์ม AiPASS (de.aipass.net)</div>
+        <h1 class="cover-title">ทดลองใช้งานจริงบน <span>TH-AI Passport</span><br/>กับ 4 งานประจำสายสนับสนุน</h1>
+        <div class="cover-sub">จากโจทย์ดิบหน้างาน → สู่โครงร่าง เอกสาร และ Dashboard พร้อมใช้บน AiPASS (de.aipass.net)</div>
 
         <div class="cover-cards">
           <div class="cover-card">
@@ -408,6 +408,11 @@
             <span class="num">DEMO 3 · งานสารบรรณ</span>
             <h3>ร่างและอัปเดตบันทึกข้อความ</h3>
             <p>อัปเดตบันทึกข้อความ EIT (2564 → 2570) แก้คำผิด เกลาภาษาราชการพร้อมลงแบบฟอร์มจริง</p>
+          </div>
+          <div class="cover-card" style="border-color:rgba(253,224,71,0.55); background:rgba(245,158,11,0.12);">
+            <span class="num">DEMO 4 · รายงานผู้บริหาร</span>
+            <h3>สร้าง Interactive Dashboard</h3>
+            <p>โยนตารางสถิติ 12 เดือนเข้า AiPASS → ได้หน้าเว็บ Dashboard กราฟสวย + ปุ่มกรองไตรมาสใน 30 วิ!</p>
           </div>
         </div>
       </div>
@@ -458,11 +463,12 @@
 
         <div class="grid-2-eq" style="margin-top:4px;">
           <div class="card">
-            <h3>🎯 ทำไมต้องลองเดโมทั้ง 3 รูปแบบนี้?</h3>
+            <h3>🎯 ทำไมต้องลองเดโมทั้ง 4 รูปแบบนี้?</h3>
             <ul>
               <li><strong>Demo 1 (R2R):</strong> แสดงพลังการคิดโครงสร้างวิจัย ตัวชี้วัด และระเบียบวิธีจากโน้ตสั้น ๆ</li>
               <li><strong>Demo 2 (จัดซื้อ):</strong> แสดงพลังการ <strong>"ตรวจจับผิด"</strong> เช็กสเปก ประกัน และคำนวณงบประมาณ</li>
               <li><strong>Demo 3 (บันทึกข้อความ):</strong> แสดงพลังการ <strong>"เกลาภาษาราชการ"</strong> และตรวจคำสะกดผิด</li>
+              <li><strong>Demo 4 (Dashboard):</strong> แสดงพลังการเปลี่ยนตารางตัวเลขดิบเป็น <strong>กราฟ Interactive</strong> โดยไม่ต้องเขียนโค้ดเอง!</li>
             </ul>
           </div>
           <div class="card gold">
@@ -478,7 +484,7 @@
 
       <div class="s-foot">
         <span><strong>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</strong> · Live Demo Kit (TH-AI Passport)</span>
-        <span>สไลด์ 2 / 8 · กด N ดูแนวทางพูด · กด G ดูภาพรวม</span>
+        <span>สไลด์ 2 / 10 · กด N ดูแนวทางพูด · กด G ดูภาพรวม</span>
       </div>
     </section>
 
@@ -538,7 +544,7 @@ Constraints:
 
       <div class="s-foot">
         <span><strong>Demo 1: R2R</strong> · ใช้คู่กับ <code>01-ข้อเสนอ-R2R/แบบฟอร์ม-ข้อเสนอ-R2R-ม.พะเยา-รุ่น14-ว่าง.docx</code></span>
-        <span>สไลด์ 3 / 8</span>
+        <span>สไลด์ 3 / 10</span>
       </div>
     </section>
 
@@ -582,7 +588,7 @@ Constraints:
 
       <div class="s-foot">
         <span><strong>Demo 1: R2R</strong> · เปิดเผยการใช้ AI อย่างโปร่งใสตามกรอบจริยธรรม วช. และไม่ใส่ชื่อ AI เป็นผู้แต่งร่วม</span>
-        <span>สไลด์ 4 / 8</span>
+        <span>สไลด์ 4 / 10</span>
       </div>
     </section>
 
@@ -666,7 +672,7 @@ Constraints: ห้ามตัดสินใจสั่งซื้อแท�
 
       <div class="s-foot">
         <span><strong>Demo 2: จัดซื้อ</strong> · ใช้คู่กับ <code>02-เอกสารจัดซื้อ/ตารางสเปกวัสดุคอมพิวเตอร์-ตัวอย่าง.xlsx</code></span>
-        <span>สไลด์ 5 / 8</span>
+        <span>สไลด์ 5 / 10</span>
       </div>
     </section>
 
@@ -714,7 +720,7 @@ Constraints: ห้ามตัดสินใจสั่งซื้อแท�
 
       <div class="s-foot">
         <span><strong>Demo 2: จัดซื้อ</strong> · ตัวอย่างจริงจากงานพัสดุคณะฯ (ปรับเป็นข้อมูลสมมติ 100%)</span>
-        <span>สไลด์ 6 / 8</span>
+        <span>สไลด์ 6 / 10</span>
       </div>
     </section>
 
@@ -769,46 +775,174 @@ Constraints: ห้ามแต่งเลขที่หนังสือห�
 
       <div class="s-foot">
         <span><strong>Demo 3: บันทึกข้อความ</strong> · โอนข้อความลง <code>03-บันทึกข้อความทั่วไป/แม่แบบ-บันทึกข้อความ-คณะวิทย์แพทย์.docx</code> (คงตรา ม.พะเยา ของแท้)</span>
-        <span>สไลด์ 7 / 8</span>
+        <span>สไลด์ 7 / 10</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 8: SUMMARY ==================== -->
-    <section class="slide" data-title="สรุป 3 บทเรียนจาก Live Demo & เตรียมพร้อม Workshop"
-      data-notes="ปิดช่วง Live Demo ทั้ง 3 เรื่อง: สรุปภาพรวมให้ผู้เข้าอบรมเห็นว่า TH-AI Passport ใช้งานได้จริงตั้งแต่เขียนข้อเสนอ R2R ตรวจเอกสารจัดซื้อ ไปจนถึงร่างบันทึกข้อความ จากนั้นส่งต่อเข้าสู่ช่วงถาม-ตอบสั้น ๆ หรือช่วงปฏิบัติการ Workshop ภาคบ่ายให้ทุกคนลงมือทำจริงด้วยโจทย์ของตัวเอง">
+    <!-- ==================== SLIDE 8: DEMO 4 DASHBOARD (INPUT & PROMPT) ==================== -->
+    <section class="slide" data-title="Demo 4: สร้าง Interactive Dashboard จากข้อมูล CSV (Prompt พร้อมใช้)"
+      data-notes="เริ่มเดโมที่ 4 (Dashboard — ไฮไลต์เรียกเสียงว้าว!): บอกผู้เข้าอบรมว่าหลายท่านต้องทำรายงานสรุปตัวเลขเสนอผู้บริหารทุกไตรมาส แต่ไม่ถนัดเขียนโค้ดหรือทำกราฟซับซ้อน ลองเอาตารางสถิติ 12 เดือน (ข้อมูลสมมติ 100%) โยนเข้า TH-AI Passport ด้วยปุ่ม 'คัดลอก Prompt' ด้านขวา แล้วดู AI สร้างหน้าเว็บ Dashboard พร้อมกราฟและปุ่มกรองไตรมาสใน 30 วินาที!">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 4 · DASHBOARD</span>
+          <h2>สร้าง Interactive Dashboard รายงานผู้บริหารจากตารางสถิติ (ไม่ต้องเขียนโค้ด!)</h2>
+        </div>
+        <div class="s-head-right">📁 04-สร้าง-Dashboard/ · ข้อมูลสมมติ 12 เดือน</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>📊 ข้อมูลดิบ: สถิติงานสนับสนุนคณะ 12 เดือน (สมมติ)</h3>
+            <p style="font-size:14px;">ข้อมูลสถิติภาพรวมรายเดือน (ต.ค. 68 – ก.ย. 69) <strong>ไม่มีข้อมูลส่วนบุคคล (PDPA Safe)</strong>:</p>
+            <table class="mini-tbl" style="font-size:13px;">
+              <thead>
+                <tr>
+                  <th>เดือน (ไตรมาส)</th>
+                  <th>ใบขอซื้อ</th>
+                  <th>เวลาเฉลี่ย</th>
+                  <th>งบเบิกจ่าย (บ.)</th>
+                  <th>พึงพอใจ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>ต.ค.–ธ.ค. 68 (Q1)</td><td>125 เรื่อง</td><td>12.2 วัน</td><td>294,900</td><td>80.4%</td></tr>
+                <tr><td>ม.ค.–มี.ค. 69 (Q2)</td><td>151 เรื่อง</td><td>10.4 วัน</td><td>389,700</td><td>83.9%</td></tr>
+                <tr><td>เม.ย.–มิ.ย. 69 (Q3)</td><td>136 เรื่อง</td><td>6.6 วัน</td><td>327,200</td><td>89.9%</td></tr>
+                <tr style="background:#ECFDF5; font-weight:700; color:#065F46;"><td>ก.ค.–ก.ย. 69 (Q4)</td><td>168 เรื่อง</td><td>4.9 วัน</td><td>472,600</td><td>94.0%</td></tr>
+              </tbody>
+            </table>
+            <div class="callout amber" style="margin-top:auto; font-size:14px;">
+              <span>✨ <strong>ผลลัพธ์ปลายทาง:</strong> ไฟล์ HTML เดี่ยว มี KPI 4 การ์ด + กราฟแท่ง + กราฟเส้น + ปุ่มกรอง Q1–Q4 (เปิดดูตัวอย่างสำเร็จรูปได้ในโฟลเดอร์ <code>04-สร้าง-Dashboard/</code>)</span>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-top">
+              <div class="prompt-title">⚡ Prompt สำหรับวางบน TH-AI Passport (de.aipass.net)</div>
+              <button class="copy-btn" onclick="copyPrompt('prompt-demo4', this)">📋 คัดลอก Prompt</button>
+            </div>
+            <div class="prompt-text" id="prompt-demo4">Role: คุณคือนักวิเคราะห์ข้อมูลและนักพัฒนาเว็บ Dashboard มืออาชีพ
+
+Context: ด้านล่างคือตารางสถิติงานสนับสนุนคณะวิทยาศาสตร์การแพทย์ ปีงบประมาณ 2569 (ข้อมูลสมมติ 100%):
+เดือน,ไตรมาส,ใบขอซื้อ,เวลาเฉลี่ย(วัน),งบเบิกจ่าย(บาท),ซ่อมIT/แล็บ,พึงพอใจ(%)
+ต.ค.68,Q1,38,11.5,84500,24,81.0
+พ.ย.68,Q1,45,12.2,112000,31,80.5
+ธ.ค.68,Q1,42,12.8,98400,28,79.8
+ม.ค.69,Q2,50,11.0,126000,35,82.4
+ก.พ.69,Q2,47,10.4,118500,29,84.0
+มี.ค.69,Q2,54,9.8,145200,33,85.2
+เม.ย.69,Q3,36,7.5,79000,22,88.0
+พ.ค.69,Q3,48,6.4,115800,30,90.2
+มิ.ย.69,Q3,52,5.8,132400,27,91.5
+ก.ค.69,Q4,49,5.2,128900,26,92.8
+ส.ค.69,Q4,56,4.9,154000,34,94.0
+ก.ย.69,Q4,63,4.6,189700,38,95.2
+
+Task: สร้าง Interactive Dashboard เป็นไฟล์ HTML เดี่ยว (รวม CSS+JS และใช้ Chart.js ผ่าน CDN) โทนสีม่วง-ทอง มหาวิทยาลัยพะเยา โดยให้มี:
+1. ปุ่มกรองไตรมาส (ทั้งปี / Q1 / Q2 / Q3 / Q4) กดแล้ว KPI และกราฟอัปเดตทันที
+2. KPI Cards 4 ใบ: ใบขอซื้อรวม, งบเบิกจ่ายรวม, เวลาดำเนินการเฉลี่ย, ความพึงพอใจเฉลี่ย
+3. กราฟ 2 รูปแบบ: กราฟแท่งงบเบิกจ่ายรายเดือน และกราฟเส้นเปรียบเทียบเวลาเฉลี่ย vs ความพึงพอใจ
+4. ตารางสรุปรายเดือนด้านล่าง
+
+Constraints: ใช้ตัวเลขตรงตามตารางด้านบน 100% ห้ามแต่งตัวเลขเพิ่ม และเขียนโค้ดให้ครบในบล็อกเดียวพร้อมบันทึกเป็น .html เปิดใช้งานได้ทันที</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 4: Dashboard</strong> · เปิดดูตัวอย่างสำเร็จรูปได้ที่ <code>04-สร้าง-Dashboard/ตัวอย่างผลลัพธ์-Dashboard-คณะวิทย์แพทย์.html</code></span>
+        <span>สไลด์ 8 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: DEMO 4 DASHBOARD (HOW TO RUN & VERIFY) ==================== -->
+    <section class="slide" data-title="Demo 4: 3 ขั้นตอนนำโค้ด Dashboard ไปเปิดใช้งานจริง & จุดตรวจ"
+      data-notes="สอนผู้เข้าอบรมที่ไม่ได้เป็นสาย IT ว่าเมื่อ AiPASS ตอบกลับมาเป็นโค้ด HTML ยาว ๆ เราไม่ต้องตกใจและไม่ต้องลงโปรแกรมเขียนโค้ดเลย แค่ 3 ขั้นตอนง่าย ๆ ด้วย Notepad: กด Copy Code -> วางใน Notepad -> Save As เป็น dashboard.html -> ดับเบิลคลิกเปิดใน Chrome/Edge! จากนั้นย้ำ 3 จุดต้องตรวจก่อนส่งรายงานผู้บริหาร">
+      <div class="s-head">
+        <div class="s-head-left">
+          <span class="demo-badge">DEMO 4 · วิธีเปิดใช้</span>
+          <h2>ได้โค้ด HTML จาก AiPASS แล้วเปิดยังไง? (3 ขั้นตอน Zero-Code!)</h2>
+        </div>
+        <div class="s-head-right">💻 ไม่ต้องลงโปรแกรมเพิ่ม · ใช้แค่ Notepad + Chrome</div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="step-box">
+            <div class="step-circle">1</div>
+            <h4>กดปุ่ม Copy Code</h4>
+            <p>มุมขวาบนของกล่องโค้ด HTML ที่ <strong>TH-AI Passport</strong> สร้างให้ กดคัดลอกทั้งหมดในคลิกเดียว</p>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">2</div>
+            <h4>วางใน Notepad → Save As</h4>
+            <p>เปิด Notepad วางโค้ด แล้วเลือก <strong>Save As</strong> ตั้งชื่อไฟล์ลงท้ายด้วย <code>.html</code> (เช่น <code>dashboard.html</code>) เลือก Save as type: <em>All Files</em></p>
+          </div>
+          <div class="step-box" style="border-color:#10B981; background:#ECFDF5;">
+            <div class="step-circle" style="background:linear-gradient(135deg,#059669,#10B981);">3</div>
+            <h4>ดับเบิลคลิกเปิดดูได้เลย!</h4>
+            <p>ดับเบิลคลิกไฟล์ <code>dashboard.html</code> จะเปิดขึ้นบน Chrome/Edge เป็นกราฟ Interactive กดกรองไตรมาสโชว์ผู้บริหารได้ทันที!</p>
+          </div>
+        </div>
+
+        <div class="card red">
+          <h3>🔎 3 จุดต้องตรวจก่อนนำ Dashboard ไปนำเสนอผู้บริหาร</h3>
+          <div class="grid-3" style="margin-top:4px;">
+            <div><strong>1. เช็กยอดรวมกับ Excel ต้นฉบับ:</strong> เทียบตัวเลข KPI (เช่น 580 เรื่อง / 1,484,400 บ.) ว่าตรงกับ Excel จริง 100%</div>
+            <div><strong>2. ใช้เฉพาะตัวเลขภาพรวม (PDPA):</strong> ห้ามใส่รายชื่อผู้ป่วย รายชื่อนิสิต หรือเงินเดือนรายบุคคลลงในไฟล์ HTML ที่แชร์ต่อ</div>
+            <div><strong>3. สั่งแก้ต่อได้เหมือนคุยกับคน:</strong> อยากเปลี่ยนสีกราฟ เพิ่มกราฟวงกลม หรือเพิ่มปุ่มพิมพ์ PDF แค่พิมพ์สั่งต่อในแชตเดิมได้เลย!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span><strong>Demo 4: Dashboard</strong> · เคล็ดลับ: หากใช้ <strong>Antigravity (AI Agent)</strong> จะอ่านไฟล์ <code>.csv</code> แล้วสร้างไฟล์ <code>.html</code> ให้เลยโดยไม่ต้องก๊อปวาง Notepad!</span>
+        <span>สไลด์ 9 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: SUMMARY ==================== -->
+    <section class="slide" data-title="สรุป 4 บทเรียนจาก Live Demo & เตรียมพร้อม Workshop"
+      data-notes="ปิดช่วง Live Demo ทั้ง 4 เรื่อง: สรุปภาพรวมให้ผู้เข้าอบรมเห็นว่า TH-AI Passport ใช้งานได้จริงตั้งแต่เขียนข้อเสนอ R2R ตรวจเอกสารจัดซื้อ ร่างบันทึกข้อความ ไปจนถึงสร้าง Interactive Dashboard รายงานผู้บริหาร จากนั้นส่งต่อเข้าสู่ช่วงถาม-ตอบสั้น ๆ หรือช่วงปฏิบัติการ Workshop ภาคบ่ายให้ทุกคนลงมือทำจริงด้วยโจทย์ของตัวเอง">
       <div class="s-head">
         <div class="s-head-left">
           <span class="demo-badge">สรุปเดโม</span>
-          <h2>สรุป 3 บทเรียนจาก Live Demo บน TH-AI Passport (AiPASS)</h2>
+          <h2>สรุป 4 บทเรียนจาก Live Demo บน TH-AI Passport (AiPASS)</h2>
         </div>
         <div class="s-head-right">🚀 พร้อมลงมือปฏิบัติจริง!</div>
       </div>
 
       <div class="s-body">
-        <div class="grid-3">
-          <div class="card">
-            <h3>🔬 1. งานวิจัย R2R</h3>
-            <p>AI ช่วยแปลงไอเดียหน้างานเป็นโครงร่างตามแบบฟอร์ม ม.พะเยา รุ่นที่ 14 ได้ไวขึ้นหลายเท่า</p>
-            <p style="color:#6D28D9; font-weight:700; margin-top:auto;">👉 คนต้องตรวจ: อ้างอิงจริง (ThaiJO/TCI) + จริยธรรม HREC-UP</p>
+        <div class="grid-4">
+          <div class="card" style="padding:14px 16px;">
+            <h3 style="font-size:16.5px;">🔬 1. งานวิจัย R2R</h3>
+            <p style="font-size:14px;">แปลงโน้ตหน้างานเป็นโครงร่างแบบฟอร์ม ม.พะเยา รุ่นที่ 14 ได้ไว</p>
+            <p style="color:#6D28D9; font-weight:700; font-size:13.5px; margin-top:auto;">👉 ตรวจ: อ้างอิงจริง + HREC-UP</p>
           </div>
-          <div class="card">
-            <h3>🛒 2. งานจัดซื้อ/พัสดุ</h3>
-            <p>AI ช่วยร่างสเปกกลางไม่ล็อกยี่ห้อ และช่วยตรวจจับผิดใบเสนอราคา (ประกัน/วงเงิน) ได้แม่นยำ</p>
-            <p style="color:#6D28D9; font-weight:700; margin-top:auto;">👉 คนต้องตรวจ: สูตรคำนวณ Excel + ระเบียบพัสดุ</p>
+          <div class="card" style="padding:14px 16px;">
+            <h3 style="font-size:16.5px;">🛒 2. งานจัดซื้อ/พัสดุ</h3>
+            <p style="font-size:14px;">ร่างสเปกกลางไม่ล็อกยี่ห้อ &amp; จับผิดใบเสนอราคา (ประกัน/งบ)</p>
+            <p style="color:#6D28D9; font-weight:700; font-size:13.5px; margin-top:auto;">👉 ตรวจ: สูตร Excel + ระเบียบพัสดุ</p>
           </div>
-          <div class="card">
-            <h3>📄 3. บันทึกข้อความ</h3>
-            <p>AI ช่วยอัปเดตเอกสารเก่า จับคำสะกดผิด และเกลาภาษาราชการไทยให้สละสลวยได้ในไม่กี่วินาที</p>
-            <p style="color:#6D28D9; font-weight:700; margin-top:auto;">👉 คนต้องตรวจ: โอนลงแม่แบบตรา ม.พะเยา + ตรวจก่อนลงนาม</p>
+          <div class="card" style="padding:14px 16px;">
+            <h3 style="font-size:16.5px;">📄 3. บันทึกข้อความ</h3>
+            <p style="font-size:14px;">อัปเดตเอกสารเก่า จับคำสะกดผิด และเกลาภาษาราชการไทย</p>
+            <p style="color:#6D28D9; font-weight:700; font-size:13.5px; margin-top:auto;">👉 ตรวจ: แม่แบบตรา ม.พะเยา</p>
+          </div>
+          <div class="card" style="padding:14px 16px; border-color:#F59E0B;">
+            <h3 style="font-size:16.5px;">📊 4. Dashboard</h3>
+            <p style="font-size:14px;">เปลี่ยนตารางสถิติเป็นกราฟ Interactive HTML พร้อมปุ่มกรอง</p>
+            <p style="color:#B45309; font-weight:700; font-size:13.5px; margin-top:auto;">👉 ตรวจ: ยอดรวมเทียบ Excel จริง</p>
           </div>
         </div>
 
-        <div class="card gold" style="padding:18px 24px;">
+        <div class="card gold" style="padding:16px 22px;">
           <h3 style="color:#92400E;">🏆 กฎทอง 3 ข้อที่ต้องพกติดตัวทุกครั้งที่เปิด TH-AI Passport</h3>
-          <div class="grid-3" style="margin-top:6px;">
-            <div style="font-size:16px;"><strong>1. ลบข้อมูลจริงก่อนป้อน (PDPA):</strong><br/>ไม่ใส่ชื่อ-สกุลจริง เลขบัตร เงินเดือน ผลประเมิน หรือข้อมูลผู้ป่วย</div>
-            <div style="font-size:16px;"><strong>2. ใส่ Constraints เสมอ:</strong><br/>สั่งห้ามแต่งตัวเลข ห้ามแต่งอ้างอิง และให้เว้นช่อง <code>[ระบุ...]</code></div>
-            <div style="font-size:16px;"><strong>3. AI ร่าง · คนตรวจ · คนรับผิดชอบ:</strong><br/>ลองสลับเทียบ 2 โมเดลบน AiPASS แล้วปรับแก้ด้วยตนเองทุกครั้ง</div>
+          <div class="grid-3" style="margin-top:4px;">
+            <div style="font-size:15px;"><strong>1. ลบข้อมูลจริงก่อนป้อน (PDPA):</strong><br/>ไม่ใส่ชื่อ-สกุลจริง เลขบัตร เงินเดือน ผลประเมิน หรือข้อมูลผู้ป่วย</div>
+            <div style="font-size:15px;"><strong>2. ใส่ Constraints เสมอ:</strong><br/>สั่งห้ามแต่งตัวเลข ห้ามแต่งอ้างอิง และให้เว้นช่อง <code>[ระบุ...]</code></div>
+            <div style="font-size:15px;"><strong>3. AI ร่าง · คนตรวจ · คนรับผิดชอบ:</strong><br/>ลองสลับเทียบ 2 โมเดลบน AiPASS แล้วปรับแก้ด้วยตนเองทุกครั้ง</div>
           </div>
         </div>
 
@@ -823,7 +957,7 @@ Constraints: ห้ามแต่งเลขที่หนังสือห�
 
       <div class="s-foot">
         <span><strong>คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</strong> · วิทยากร: นายวิทยา สุนสะดี นักวิชาการคอมพิวเตอร์ชำนาญการ</span>
-        <span>จบชุดสไลด์ Live Demo (8 / 8)</span>
+        <span>จบชุดสไลด์ Live Demo (10 / 10)</span>
       </div>
     </section>
 
